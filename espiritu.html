@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Espíritu - Más Allá de la Muerte | Prótesis del horror</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #0f0f1e 50%, #16162a 100%);
+            color: #ffffff;
+            min-height: 100vh;
+        }
+
+        /* Header */
+        header {
+            padding: 1.5rem 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.5);
+            border-bottom: 1px solid rgba(200, 200, 255, 0.2);
+        }
+
+        .logo {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #ffffff;
+            text-decoration: none;
+        }
+
+        nav {
+            display: flex;
+            gap: 2.5rem;
+        }
+
+        nav a {
+            color: #a8b3cf;
+            text-decoration: none;
+            font-size: 1rem;
+            transition: color 0.3s;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: #b8c6ff;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 4rem 3rem;
+        }
+
+        /* Breadcrumb */
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 3rem;
+            font-size: 0.9rem;
+            color: #a8b3cf;
+        }
+
+        .breadcrumb a {
+            color: #a8b3cf;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .breadcrumb a:hover {
+            color: #b8c6ff;
+        }
+
+        .breadcrumb span {
+            color: #7a8ec7;
+        }
+
+        /* Hero Section - Grid con imagen */
+        .hero-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 4rem;
+            align-items: center;
+        }
+
+        .hero-content {
+            background: linear-gradient(135deg, rgba(100, 100, 180, 0.15), rgba(0, 0, 0, 0.5));
+            border: 1px solid rgba(200, 200, 255, 0.3);
+            border-radius: 1rem;
+            padding: 3rem;
+        }
+
+        .character-tag {
+            display: inline-block;
+            background: rgba(100, 100, 180, 0.3);
+            border: 1px solid rgba(200, 200, 255, 0.4);
+            padding: 0.5rem 1.25rem;
+            border-radius: 0.5rem;
+            font-size: 0.9rem;
+            color: #b8c6ff;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: #fff;
+            text-shadow: 0 0 20px rgba(184, 198, 255, 0.5);
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            color: #b8c6ff;
+            font-style: italic;
+            margin-bottom: 2rem;
+        }
+
+        .hero-description {
+            font-size: 1.125rem;
+            line-height: 1.8;
+            color: #d5deff;
+        }
+
+        .hero-image {
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(200, 200, 255, 0.3);
+            border-radius: 1rem;
+            padding: 2rem;
+            height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .hero-image::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at center, transparent 30%, rgba(100, 100, 180, 0.1) 100%);
+            pointer-events: none;
+        }
+
+        .hero-image img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            border-radius: 0.5rem;
+            opacity: 0.9;
+        }
+
+        /* Quick Facts */
+        .quick-facts {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 4rem;
+        }
+
+        .fact-card {
+            background: linear-gradient(135deg, rgba(100, 100, 180, 0.2), rgba(0, 0, 0, 0.5));
+            border: 1px solid rgba(200, 200, 255, 0.3);
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .fact-card:hover {
+            border-color: rgba(200, 200, 255, 0.5);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(100, 100, 180, 0.3);
+        }
+
+        .fact-icon {
+            font-size: 2rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .fact-label {
+            font-size: 0.85rem;
+            color: #b8c6ff;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .fact-value {
+            font-size: 1.125rem;
+            color: #fff;
+            font-weight: 600;
+        }
+
+        /* Content Section */
+        .content-section {
+            background: rgba(100, 100, 180, 0.1);
+            border: 1px solid rgba(200, 200, 255, 0.2);
+            border-radius: 1rem;
+            padding: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .content-section h2 {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            color: #b8c6ff;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .content-section h2::before {
+            content: '';
+            width: 4px;
+            height: 35px;
+            background: linear-gradient(180deg, #b8c6ff 0%, #6470b4 100%);
+            border-radius: 2px;
+        }
+
+        .content-section h3 {
+            font-size: 1.5rem;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            color: #d5deff;
+        }
+
+        .content-section p {
+            font-size: 1.125rem;
+            line-height: 1.8;
+            color: #c5d0e6;
+            margin-bottom: 1.5rem;
+        }
+
+        .content-section ul {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 1.5rem;
+        }
+
+        .content-section li {
+            font-size: 1.125rem;
+            line-height: 1.8;
+            color: #c5d0e6;
+            margin-bottom: 0.75rem;
+            padding-left: 2rem;
+            position: relative;
+        }
+
+        .content-section li::before {
+            content: '◇';
+            position: absolute;
+            left: 0;
+            color: #7a8ec7;
+            font-size: 1.25rem;
+        }
+
+        /* Liminal Box */
+        .liminal-box {
+            background: linear-gradient(135deg, rgba(100, 100, 180, 0.2), rgba(0, 0, 0, 0.6));
+            border: 2px solid rgba(184, 198, 255, 0.4);
+            border-radius: 1rem;
+            padding: 2.5rem;
+            margin: 3rem 0;
+        }
+
+        .liminal-box h3 {
+            font-size: 1.5rem;
+            color: #b8c6ff;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .liminal-box p {
+            font-size: 1.125rem;
+            line-height: 1.8;
+            color: #d5deff;
+            text-align: center;
+        }
+
+        /* Types Grid */
+        .types-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .type-card {
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(200, 200, 255, 0.3);
+            border-radius: 0.75rem;
+            padding: 2rem;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .type-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #b8c6ff, transparent);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .type-card:hover {
+            background: rgba(100, 100, 180, 0.15);
+            border-color: rgba(200, 200, 255, 0.5);
+            transform: translateY(-5px);
+        }
+
+        .type-card:hover::after {
+            opacity: 1;
+        }
+
+        .type-card h4 {
+            font-size: 1.25rem;
+            color: #b8c6ff;
+            margin-bottom: 1rem;
+        }
+
+        .type-card p {
+            font-size: 1rem;
+            line-height: 1.7;
+            color: #c5d0e6;
+        }
+
+        /* Manifestations Section */
+        .manifestations {
+            background: rgba(0, 0, 0, 0.6);
+            border: 1px solid rgba(200, 200, 255, 0.3);
+            border-radius: 1rem;
+            padding: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .manifestations h2 {
+            font-size: 2rem;
+            color: #b8c6ff;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .manifestation-list {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .manifestation-item {
+            background: rgba(100, 100, 180, 0.1);
+            border-left: 4px solid #7a8ec7;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+        }
+
+        .manifestation-item h4 {
+            font-size: 1.125rem;
+            color: #b8c6ff;
+            margin-bottom: 0.75rem;
+        }
+
+        .manifestation-item p {
+            font-size: 1rem;
+            line-height: 1.7;
+            color: #c5d0e6;
+        }
+
+        /* Highlight Box */
+        .highlight-box {
+            background: linear-gradient(135deg, rgba(100, 100, 180, 0.2), rgba(0, 0, 0, 0.6));
+            border: 1px solid rgba(184, 198, 255, 0.4);
+            border-radius: 0.75rem;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+
+        .highlight-box h4 {
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+            color: #b8c6ff;
+        }
+
+        .highlight-box p {
+            font-size: 1rem;
+            line-height: 1.7;
+            color: #c5d0e6;
+        }
+
+        /* Quote Section */
+        .quote-section {
+            background: rgba(0, 0, 0, 0.6);
+            border-left: 4px solid #7a8ec7;
+            border-radius: 0.5rem;
+            padding: 2rem 2.5rem;
+            margin: 3rem 0;
+            font-style: italic;
+        }
+
+        .quote-section p {
+            font-size: 1.25rem;
+            line-height: 1.8;
+            color: #d5deff;
+            margin-bottom: 1rem;
+        }
+
+        .quote-author {
+            font-size: 1rem;
+            color: #b8c6ff;
+            text-align: right;
+            font-style: normal;
+        }
+
+        /* Exercise Section */
+        .exercise-section {
+            background: linear-gradient(135deg, rgba(100, 100, 180, 0.15), rgba(0, 0, 0, 0.6));
+            border: 2px solid rgba(200, 200, 255, 0.4);
+            border-radius: 1rem;
+            padding: 3rem;
+            margin-bottom: 4rem;
+        }
+
+        .exercise-section h2 {
+            font-size: 2rem;
+            color: #b8c6ff;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .exercise-steps {
+            display: grid;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .exercise-step {
+            background: rgba(0, 0, 0, 0.5);
+            border-left: 4px solid #7a8ec7;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+        }
+
+        .exercise-step h4 {
+            font-size: 1.125rem;
+            color: #b8c6ff;
+            margin-bottom: 0.75rem;
+        }
+
+        .exercise-step p {
+            font-size: 1rem;
+            line-height: 1.7;
+            color: #c5d0e6;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 1rem;
+            color: #b8c6ff;
+            margin-bottom: 0.75rem;
+            font-weight: 600;
+        }
+
+        .form-group textarea {
+            width: 100%;
+            min-height: 120px;
+            padding: 1rem;
+            background: rgba(0, 0, 0, 0.6);
+            border: 1px solid rgba(200, 200, 255, 0.4);
+            border-radius: 0.5rem;
+            color: #fff;
+            font-family: inherit;
+            font-size: 1rem;
+            resize: vertical;
+        }
+
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #b8c6ff;
+            background: rgba(100, 100, 180, 0.2);
+        }
+
+        .form-group textarea::placeholder {
+            color: #6d7a9e;
+        }
+
+        /* Navigation Buttons */
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 4rem;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border-radius: 0.5rem;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #b8c6ff, #6470b4);
+            color: #ffffff;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(184, 198, 255, 0.4);
+        }
+
+        .btn-secondary {
+            background: rgba(100, 100, 180, 0.3);
+            border: 1px solid rgba(200, 200, 255, 0.4);
+            color: #ffffff;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(100, 100, 180, 0.5);
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 3rem 2rem;
+            color: #6d7a9e;
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(200, 200, 255, 0.2);
+            margin-top: 4rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero-section {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-image {
+                height: 400px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 1rem 1.5rem;
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            nav {
+                gap: 1.5rem;
+                font-size: 0.9rem;
+            }
+
+            .container {
+                padding: 2rem 1.5rem;
+            }
+
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .quick-facts {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .types-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="index.html" class="logo">Prótesis del horror</a>
+        <nav>
+            <a href="index.html">Inicio</a>
+            <a href="teoria.html">Teoría</a>
+            <a href="personajes.html" class="active">Personajes</a>
+            <a href="actividades.html">Actividades</a>
+            <a href="recursos.html">Recursos</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <!-- Breadcrumb -->
+        <div class="breadcrumb">
+            <a href="index.html">Inicio</a>
+            <span>›</span>
+            <a href="personajes.html">Personajes</a>
+            <span>›</span>
+            <span>Espíritu</span>
+        </div>
+
+        <!-- Hero Section -->
+        <div class="hero-section">
+            <div class="hero-content">
+                <span class="character-tag">EXISTENCIA LIMINAL</span>
+                <h1>Espíritu</h1>
+                <p class="hero-subtitle">Más Allá de la Muerte</p>
+                <p class="hero-description">
+                    El espíritu existe entre mundos. Ni vivo ni completamente muerto, atrapado en un estado 
+                    liminal de existencia. Es el alma que no puede descansar, atada a este mundo por trauma, 
+                    asuntos pendientes o venganza. Representa el pasado que se niega a morir, el dolor que 
+                    persiste más allá de la tumba.
+                </p>
+            </div>
+
+            <div class="hero-image">
+                <img src="static/img/personajes/espiritu.jpg" alt="Espíritu">
+            </div>
+        </div>
+
+        <!-- Quick Facts -->
+        <div class="quick-facts">
+            <div class="fact-card">
+                <div class="fact-icon">👻</div>
+                <div class="fact-label">Conciencia</div>
+                <div class="fact-value">Atrapada en Pasado</div>
+            </div>
+            <div class="fact-card">
+                <div class="fact-icon">🎯</div>
+                <div class="fact-label">Motivación</div>
+                <div class="fact-value">Venganza/Comunicación</div>
+            </div>
+            <div class="fact-card">
+                <div class="fact-icon">💀</div>
+                <div class="fact-label">Origen</div>
+                <div class="fact-value">Muerte Traumática</div>
+            </div>
+            <div class="fact-card">
+                <div class="fact-icon">🕯️</div>
+                <div class="fact-label">Debilidad</div>
+                <div class="fact-value">Resolver su Trauma</div>
+            </div>
+        </div>
+
+        <!-- Quote -->
+        <div class="quote-section">
+            <p>
+                "Los muertos no siempre están en paz. A veces, el peso de lo que dejaron sin hacer 
+                es más fuerte que el descanso eterno."
+            </p>
+            <div class="quote-author">— Anónimo</div>
+        </div>
+
+        <!-- ¿Qué Define? -->
+        <div class="content-section">
+            <h2>¿Qué Define al Espíritu?</h2>
+            <p>
+                El espíritu es único porque es fundamentalmente humano - o al menos lo fue. A diferencia 
+                del zombie que ha perdido su humanidad o el vampiro que la ha transformado, el espíritu 
+                retiene su consciencia, memoria y personalidad. Pero está atrapado, incapaz de seguir adelante.
+            </p>
+
+            <h3>Características Fundamentales</h3>
+            <ul>
+                <li><strong>Existencia liminal:</strong> Ni aquí ni allá. Existe en el umbral entre 
+                vida y muerte, visible pero intangible.</li>
+                <li><strong>Atadura al lugar o persona:</strong> Generalmente vinculado a ubicación 
+                específica (casa embrujada) o individuo (venganza).</li>
+                <li><strong>Consciencia fragmentada:</strong> Puede estar atrapado en el momento de su muerte, 
+                repitiendo eventos en bucle sin darse cuenta.</li>
+                <li><strong>Manifestación variable:</strong> Desde apariciones completas hasta presencias 
+                invisibles. Depende de su "fuerza".</li>
+                <li><strong>Incapacidad de descansar:</strong> Algo lo ata a este mundo. Hasta que se resuelva, 
+                no puede partir.</li>
+                <li><strong>Comunicación frustrada:</strong> A menudo quiere comunicar algo pero no puede 
+                hacerlo claramente.</li>
+            </ul>
+
+            <div class="liminal-box">
+                <h3>🌫️ El Concepto de Liminalidad</h3>
+                <p>
+                    Los espíritus existen en espacios liminales - umbrales, transiciones, lugares entre. 
+                    No están completamente en ningún mundo. Esta ambigüedad existencial es fuente de su terror 
+                    y su tragedia. Son recordatorios de que la muerte no siempre es final limpio.
+                </p>
+            </div>
+        </div>
+
+        <!-- Tipos -->
+        <div class="content-section">
+            <h2>Tipos de Espíritus</h2>
+
+            <div class="types-grid">
+                <div class="type-card">
+                    <h4>😢 Espíritu Doliente</h4>
+                    <p>
+                        No puede aceptar su muerte o la de un ser querido. Permanece por dolor, no por malicia. 
+                        A menudo llora, gime o busca consuelo. Más triste que aterrador.
+                    </p>
+                </div>
+
+                <div class="type-card">
+                    <h4>😡 Espíritu Vengativo</h4>
+                    <p>
+                        Murió violentamente o injustamente. Busca venganza contra responsables. 
+                        Onryō japonés (La Llamada). Peligroso, implacable, lleno de ira que trasciende la muerte.
+                    </p>
+                </div>
+
+                <div class="type-card">
+                    <h4>🔁 Espíritu Repetidor</h4>
+                    <p>
+                        Atrapado repitiendo eternamente su momento de muerte o rutina en vida. 
+                        No interactúa, solo reproduce los mismos eventos. Fantasma más clásico.
+                    </p>
+                </div>
+
+                <div class="type-card">
+                    <h4>📢 Espíritu Mensajero</h4>
+                    <p>
+                        Intenta comunicar información importante. Ubicación de cuerpo, identidad de asesino, 
+                        secreto familiar. Frustrado por incapacidad de hablar claramente.
+                    </p>
+                </div>
+
+                <div class="type-card">
+                    <h4>🏠 Espíritu Guardian</h4>
+                    <p>
+                        Protege lugar o personas específicas. Puede haber sido propietario de casa o 
+                        padre/madre protector. Benevolente pero posesivo. Puede volverse hostil si percibe amenaza.
+                    </p>
+                </div>
+
+                <div class="type-card">
+                    <h4>👁️ Espíritu Observador</h4>
+                    <p>
+                        Simplemente observa a los vivos. No interactúa ni amenaza. Su presencia es perturbadora 
+                        porque rompe nuestra sensación de privacidad. Siempre está mirando.
+                    </p>
+                </div>
+
+                <div class="type-card">
+                    <h4>😈 Espíritu Malévolo</h4>
+                    <p>
+                        Genuinamente maligno. Disfruta atormentar a los vivos. Puede haber sido persona 
+                        terrible en vida o corromperse tras muerte. Poltergeist destructivo.
+                    </p>
+                </div>
+
+                <div class="type-card">
+                    <h4>💔 Espíritu de Amor</h4>
+                    <p>
+                        No puede dejar a ser amado. Permanece por amor, no por odio. Puede ser romántico 
+                        o maternal/paternal. Trágico porque el amor persiste pero conexión real es imposible.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Manifestaciones -->
+        <div class="manifestations">
+            <h2>Formas de Manifestación</h2>
+            <p style="text-align: center; color: #c5d0e6; margin-bottom: 2rem;">
+                Los espíritus pueden manifestarse de múltiples maneras, dependiendo de su fuerza y propósito:
+            </p>
+
+            <div class="manifestation-list">
+                <div class="manifestation-item">
+                    <h4>👁️ Aparición Visual Completa</h4>
+                    <p>
+                        Forma humana visible, a veces transparente o etérea. Puede parecer sólida o nebulosa. 
+                        Requiere mucha energía. Generalmente breve.
+                    </p>
+                </div>
+
+                <div class="manifestation-item">
+                    <h4>🌫️ Niebla o Sombra</h4>
+                    <p>
+                        Forma menos definida. Neblina, sombra que se mueve sola, silueta oscura. 
+                        Más común que aparición completa. Igualmente perturbadora.
+                    </p>
+                </div>
+
+                <div class="manifestation-item">
+                    <h4>❄️ Presencia Fría</h4>
+                    <p>
+                        Caída brusca de temperatura. Aliento visible, escalofríos. El espíritu absorbe 
+                        energía térmica para manifestarse. Signo clásico de presencia espiritual.
+                    </p>
+                </div>
+
+                <div class="manifestation-item">
+                    <h4>🔊 Fenómenos Auditivos</h4>
+                    <p>
+                        Pasos, susurros, llantos, golpes. Voces sin cuerpo. Música de otra época. 
+                        A menudo más aterrador que ver al espíritu porque activa imaginación.
+                    </p>
+                </div>
+
+                <div class="manifestation-item">
+                    <h4>🪑 Poltergeist</h4>
+                    <p>
+                        Objetos que se mueven solos, puertas que se abren/cierran, luces que parpadean. 
+                        Actividad física sin forma visible. Puede ser espíritu frustrado o enojado.
+                    </p>
+                </div>
+
+                <div class="manifestation-item">
+                    <h4>💭 Sueños/Visiones</h4>
+                    <p>
+                        Aparece en sueños para comunicarse. Más fácil que manifestación física. 
+                        Permite comunicación más clara pero receptor puede dudar si fue real.
+                    </p>
+                </div>
+
+                <div class="manifestation-item">
+                    <h4>👤 Posesión Temporal</h4>
+                    <p>
+                        Usa cuerpo de persona viva para comunicarse o actuar. Generalmente breve. 
+                        Aterrador tanto para poseído como testigos.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Temas que Encarna -->
+        <div class="content-section">
+            <h2>Temas que Encarna</h2>
+
+            <h3>1. Trauma No Resuelto</h3>
+            <p>
+                El espíritu representa dolor que persiste. Muerte violenta, amor no correspondido, 
+                secretos no revelados. Es metáfora de cómo el pasado nos persigue, cómo eventos 
+                traumáticos continúan afectándonos mucho después.
+            </p>
+
+            <h3>2. Comunicación Frustrada</h3>
+            <p>
+                Espíritus generalmente quieren decir algo pero no pueden. Representan todas las cosas 
+                que dejamos sin decir, las conversaciones que nunca tuvimos, las verdades que ocultamos. 
+                La imposibilidad de ser escuchado.
+            </p>
+
+            <h3>3. El Pasado que No Muere</h3>
+            <p>
+                Literalmente, el pasado permanece presente. Historia que no ha sido procesada o aceptada. 
+                Sociedades con trauma colectivo a menudo tienen ricas tradiciones de fantasmas - 
+                el pasado nacional manifestándose.
+            </p>
+
+            <h3>4. Liminalidad y Transición</h3>
+            <p>
+                Espíritus existen en umbrales. Representan todos los estados transicionales: 
+                adolescencia, enfermedad terminal, cambio de vida. La incomodidad de no estar 
+                completamente en un estado ni otro.
+            </p>
+
+            <h3>5. Memoria y Olvido</h3>
+            <p>
+                ¿Qué pasa cuando somos olvidados completamente? Muchas historias sugieren que 
+                espíritus se desvanecen cuando nadie los recuerda. Es nuestro miedo a ser olvidados, 
+                a dejar de existir incluso en memoria.
+            </p>
+        </div>
+
+        <!-- Claves para Crear -->
+        <div class="content-section">
+            <h2>Claves para Crear un Espíritu Memorable</h2>
+
+            <h3>1. La Muerte Importa</h3>
+            <p>
+                Cómo murió el espíritu define quién es ahora:
+            </p>
+            <ul>
+                <li>Muerte violenta → Espíritu traumatizado, posiblemente vengativo</li>
+                <li>Muerte repentina → Confundido, no acepta que murió</li>
+                <li>Muerte con asuntos pendientes → Necesita completar algo</li>
+                <li>Muerte protegiendo a alguien → Guardian espiritual</li>
+                <li>Muerte por traición → Venganza contra traidor</li>
+            </ul>
+
+            <h3>2. ¿Qué Lo Ata?</h3>
+            <p>
+                Todo espíritu necesita razón para permanecer:
+            </p>
+            <ul>
+                <li>Objeto físico (reliquia, joya, carta)</li>
+                <li>Lugar específico (casa, habitación, sitio de muerte)</li>
+                <li>Persona viva (amor, venganza, protección)</li>
+                <li>Información que debe revelar</li>
+                <li>Tarea sin completar</li>
+                <li>Negación de la propia muerte</li>
+            </ul>
+
+            <h3>3. Nivel de Consciencia</h3>
+            <p>
+                Decide cuánto sabe el espíritu sobre su condición:
+            </p>
+            <ul>
+                <li><strong>Totalmente consciente:</strong> Sabe que murió, puede comunicarse relativamente bien</li>
+                <li><strong>Parcialmente consciente:</strong> Sospecha pero niega, comunicación confusa</li>
+                <li><strong>Inconsciente:</strong> No sabe que murió, atrapado en bucle</li>
+                <li><strong>Fragmentado:</strong> Solo retiene fragmentos de memoria/personalidad</li>
+            </ul>
+
+            <h3>4. Hostilidad vs. Neutralidad vs. Benevolencia</h3>
+            <p>
+                No todos los espíritus son malignos:
+            </p>
+            <ul>
+                <li>Algunos solo quieren ayuda para descansar</li>
+                <li>Otros protegen a seres queridos</li>
+                <li>Algunos son hostiles por dolor, no malicia</li>
+                <li>Los verdaderamente malignos son minoría</li>
+            </ul>
+
+            <div class="highlight-box">
+                <h4>💡 Ejemplo: Sexto Sentido (1999)</h4>
+                <p>
+                    Los espíritus en esta película no saben que están muertos. Continúan con rutinas, 
+                    confundidos sobre por qué otros no los ven. Twist final revela que protagonista 
+                    tampoco lo sabía. Brillante exploración de negación y aceptación.
+                </p>
+            </div>
+
+            <h3>5. Resolución Posible</h3>
+            <p>
+                La mayoría de historias de espíritus implican posibilidad de "liberar" al espíritu:
+            </p>
+            <ul>
+                <li>Resolver el misterio de su muerte</li>
+                <li>Completar su tarea pendiente</li>
+                <li>Vengar su muerte</li>
+                <li>Ayudarlo a aceptar que murió</li>
+                <li>Reunirlo con ser querido</li>
+                <li>Ritual específico de exorcismo/limpieza</li>
+            </ul>
+        </div>
+
+        <!-- Exercise Section -->
+        <div class="exercise-section">
+            <h2>✍️ Ejercicio de Creación</h2>
+            <p style="text-align: center; color: #c5d0e6; margin-bottom: 2rem;">
+                Desarrolla tu propio espíritu con historia completa de vida y muerte.
+            </p>
+
+            <div class="exercise-steps">
+                <div class="exercise-step">
+                    <h4>Paso 1: La Vida</h4>
+                    <p>¿Quién era en vida? ¿Qué lo definía como persona?</p>
+                </div>
+                <div class="exercise-step">
+                    <h4>Paso 2: La Muerte</h4>
+                    <p>¿Cómo murió? ¿Por qué fue traumática esa muerte específica?</p>
+                </div>
+                <div class="exercise-step">
+                    <h4>Paso 3: El Ancla</h4>
+                    <p>¿Qué lo mantiene atado al mundo de los vivos?</p>
+                </div>
+                <div class="exercise-step">
+                    <h4>Paso 4: La Manifestación</h4>
+                    <p>¿Cómo se manifiesta? ¿Qué señales da de su presencia?</p>
+                </div>
+                <div class="exercise-step">
+                    <h4>Paso 5: La Resolución</h4>
+                    <p>¿Qué necesita para finalmente descansar en paz?</p>
+                </div>
+            </div>
+
+            <form>
+                <div class="form-group">
+                    <label>Describe a tu espíritu (200-300 palabras)</label>
+                    <textarea placeholder="Ej: Elena murió en 1952, la noche antes de su boda. Su prometido nunca supo que ella descubrió su traición..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>¿Cómo se manifiesta y qué busca comunicar?</label>
+                    <textarea placeholder="Elena aparece en el espejo del dormitorio, siempre a medianoche, intentando escribir un nombre en el vaho..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Escribe el primer encuentro con tu espíritu</label>
+                    <textarea placeholder="La temperatura bajó bruscamente. María vio su aliento condensarse en el aire frío de la habitación..."></textarea>
+                </div>
+            </form>
+        </div>
+
+        <!-- Navigation -->
+        <div class="nav-buttons">
+            <a href="monstruo.html" class="btn btn-secondary">← Monstruo</a>
+            <a href="demonio.html" class="btn btn-primary">Demonio →</a>
+        </div>
+    </div>
+
+    <footer>
+        © 2025 Prótesis del horror – OVA Educativo sobre Personajes del Terror
+    </footer>
+</body>
+</html>

@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recursos - Prótesis del horror</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #0f0c29 0%, #1a1442 50%, #24243e 100%);
+            color: #ffffff;
+            min-height: 100vh;
+        }
+
+        /* Header */
+        header {
+            padding: 1.5rem 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.3);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .logo {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #ffffff;
+            text-decoration: none;
+        }
+
+        nav {
+            display: flex;
+            gap: 2.5rem;
+        }
+
+        nav a {
+            color: #a8b3cf;
+            text-decoration: none;
+            font-size: 1rem;
+            transition: color 0.3s;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: #8b9dff;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 4rem 3rem;
+        }
+
+        /* Breadcrumb */
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 3rem;
+            font-size: 0.9rem;
+            color: #a8b3cf;
+        }
+
+        .breadcrumb a {
+            color: #a8b3cf;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .breadcrumb a:hover {
+            color: #8b9dff;
+        }
+
+        .breadcrumb span {
+            color: #6b7bf7;
+        }
+
+        /* Page Header */
+        .page-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .page-header h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #8b9dff, #6b7bf7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .page-header p {
+            font-size: 1.25rem;
+            line-height: 1.8;
+            color: #c5d0e6;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Resource Categories */
+        .resource-category {
+            margin-bottom: 4rem;
+        }
+
+        .category-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid rgba(107, 123, 247, 0.3);
+        }
+
+        .category-icon {
+            font-size: 2.5rem;
+        }
+
+        .category-header h2 {
+            font-size: 2rem;
+            color: #8b9dff;
+        }
+
+        /* Resource Grid */
+        .resource-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .resource-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 1rem;
+            padding: 2rem;
+            transition: all 0.3s;
+        }
+
+        .resource-card:hover {
+            background: rgba(107, 123, 247, 0.1);
+            border-color: rgba(107, 123, 247, 0.3);
+            transform: translateY(-5px);
+        }
+
+        .resource-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.75rem;
+            color: #fff;
+        }
+
+        .resource-card p {
+            font-size: 1rem;
+            line-height: 1.7;
+            color: #c5d0e6;
+            margin-bottom: 1rem;
+        }
+
+        .resource-meta {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-bottom: 1rem;
+        }
+
+        .meta-badge {
+            background: rgba(107, 123, 247, 0.2);
+            border: 1px solid rgba(107, 123, 247, 0.3);
+            padding: 0.25rem 0.75rem;
+            border-radius: 0.5rem;
+            font-size: 0.85rem;
+            color: #8b9dff;
+        }
+
+        .resource-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #6b7bf7;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .resource-link:hover {
+            color: #8b9dff;
+            gap: 0.75rem;
+        }
+
+        .resource-link::after {
+            content: '→';
+        }
+
+        /* Tools Section */
+        .tools-section {
+            background: linear-gradient(135deg, rgba(107, 123, 247, 0.1), rgba(74, 79, 159, 0.1));
+            border: 2px solid rgba(107, 123, 247, 0.3);
+            border-radius: 1rem;
+            padding: 3rem;
+            margin-bottom: 4rem;
+        }
+
+        .tools-section h2 {
+            font-size: 2rem;
+            color: #8b9dff;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .tool-card {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .tool-card:hover {
+            background: rgba(0, 0, 0, 0.5);
+            border-color: rgba(107, 123, 247, 0.3);
+            transform: translateY(-3px);
+        }
+
+        .tool-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .tool-card h4 {
+            font-size: 1.25rem;
+            margin-bottom: 0.75rem;
+            color: #fff;
+        }
+
+        .tool-card p {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: #c5d0e6;
+        }
+
+        /* Reading List */
+        .reading-list {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 1rem;
+            padding: 3rem;
+            margin-bottom: 4rem;
+        }
+
+        .reading-list h2 {
+            font-size: 2rem;
+            color: #8b9dff;
+            margin-bottom: 2rem;
+        }
+
+        .reading-item {
+            background: rgba(0, 0, 0, 0.3);
+            border-left: 4px solid #6b7bf7;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border-radius: 0.5rem;
+        }
+
+        .reading-item h4 {
+            font-size: 1.25rem;
+            color: #fff;
+            margin-bottom: 0.5rem;
+        }
+
+        .reading-author {
+            font-size: 0.95rem;
+            color: #8b9dff;
+            font-style: italic;
+            margin-bottom: 0.75rem;
+        }
+
+        .reading-item p {
+            font-size: 1rem;
+            line-height: 1.7;
+            color: #c5d0e6;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 3rem 2rem;
+            color: #7d8ba8;
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 4rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            header {
+                padding: 1rem 1.5rem;
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            nav {
+                gap: 1.5rem;
+                font-size: 0.9rem;
+            }
+
+            .container {
+                padding: 2rem 1.5rem;
+            }
+
+            .page-header h1 {
+                font-size: 2rem;
+            }
+
+            .resource-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .tools-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="index.html" class="logo">Prótesis del horror</a>
+        <nav>
+            <a href="index.html">Inicio</a>
+            <a href="teoria.html">Teoría</a>
+            <a href="personajes.html">Personajes</a>
+            <a href="actividades.html">Actividades</a>
+            <a href="recursos.html" class="active">Recursos</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <!-- Breadcrumb -->
+        <div class="breadcrumb">
+            <a href="index.html">Inicio</a>
+            <span>›</span>
+            <span>Recursos</span>
+        </div>
+
+        <!-- Page Header -->
+        <div class="page-header">
+            <h1>Recursos y Materiales</h1>
+            <p>
+                Una colección curada de herramientas, lecturas y referencias que te ayudarán 
+                a profundizar en la creación de personajes de terror.
+            </p>
+        </div>
+
+        <!-- Category: Templates -->
+        <div class="resource-category">
+            <div class="category-header">
+                <span class="category-icon">📋</span>
+                <h2>Plantillas y Fichas</h2>
+            </div>
+            <div class="resource-grid">
+                <div class="resource-card">
+                    <h3>Ficha de Personaje Completa</h3>
+                    <p>
+                        Plantilla detallada para desarrollar todos los aspectos de tu personaje: 
+                        origen, motivaciones, debilidades, métodos y significado temático.
+                    </p>
+                    <div class="resource-meta">
+                        <span class="meta-badge">PDF</span>
+                        <span class="meta-badge">Descargable</span>
+                    </div>
+                    <a href="#" class="resource-link">Descargar plantilla</a>
+                </div>
+
+                <div class="resource-card">
+                    <h3>Hoja de Desarrollo de Arco</h3>
+                    <p>
+                        Traza la evolución de tu personaje a través de la historia. 
+                        Ideal para personajes que cambian o se transforman.
+                    </p>
+                    <div class="resource-meta">
+                        <span class="meta-badge">PDF</span>
+                        <span class="meta-badge">Intermedio</span>
+                    </div>
+                    <a href="#" class="resource-link">Descargar plantilla</a>
+                </div>
+
+                <div class="resource-card">
+                    <h3>Checklist de Terror</h3>
+                    <p>
+                        Lista de verificación con elementos esenciales para asegurar que tu 
+                        personaje sea verdaderamente aterrador.
+                    </p>
+                    <div class="resource-meta">
+                        <span class="meta-badge">PDF</span>
+                        <span class="meta-badge">Principiante</span>
+                    </div>
+                    <a href="#" class="resource-link">Descargar checklist</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Category: Análisis -->
+        <div class="resource-category">
+            <div class="category-header">
+                <span class="category-icon">🔍</span>
+                <h2>Guías de Análisis</h2>
+            </div>
+            <div class="resource-grid">
+                <div class="resource-card">
+                    <h3>Análisis de Arquetipos Clásicos</h3>
+                    <p>
+                        Estudio profundo de cómo funcionan los 6 arquetipos en obras icónicas 
+                        del cine y la literatura.
+                    </p>
+                    <div class="resource-meta">
+                        <span class="meta-badge">Lectura</span>
+                        <span class="meta-badge">30 min</span>
+                    </div>
+                    <a href="#" class="resource-link">Leer guía</a>
+                </div>
+
+                <div class="resource-card">
+                    <h3>Deconstruyendo el Miedo</h3>
+                    <p>
+                        Análisis de escenas icónicas del terror y qué técnicas narrativas 
+                        las hacen efectivas.
+                    </p>
+                    <div class="resource-meta">
+                        <span class="meta-badge">Lectura</span>
+                        <span class="meta-badge">45 min</span>
+                    </div>
+                    <a href="#" class="resource-link">Leer guía</a>
+                </div>
+
+                <div class="resource-card">
+                    <h3>Subversión de Tropos</h3>
+                    <p>
+                        Cómo tomar clichés del terror y darles giros inesperados que 
+                        sorprendan al lector.
+                    </p>
+                    <div class="resource-meta">
+                        <span class="meta-badge">Lectura</span>
+                        <span class="meta-badge">Avanzado</span>
+                    </div>
+                    <a href="#" class="resource-link">Leer guía</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tools Section -->
+        <div class="tools-section">
+            <h2>Herramientas para Escritores</h2>
+            <div class="tools-grid">
+                <div class="tool-card">
+                    <div class="tool-icon">🎲</div>
+                    <h4>Generador de Ideas</h4>
+                    <p>Obtén combinaciones aleatorias de elementos para inspirar nuevos personajes</p>
+                </div>
+
+                <div class="tool-card">
+                    <div class="tool-icon">📝</div>
+                    <h4>Editor de Fichas</h4>
+                    <p>Crea y edita fichas de personajes online con autoguardado</p>
+                </div>
+
+                <div class="tool-card">
+                    <div class="tool-icon">🗺️</div>
+                    <h4>Mapa de Relaciones</h4>
+                    <p>Visualiza las conexiones entre personajes y eventos</p>
+                </div>
+
+                <div class="tool-card">
+                    <div class="tool-icon">📊</div>
+                    <h4>Calculadora de Tensión</h4>
+                    <p>Evalúa el ritmo y la intensidad del terror en tu narrativa</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Category: Videos y Multimedia -->
+        <div class="resource-category">
+            <div class="category-header">
+                <span class="category-icon">🎬</span>
+                <h2>Videos y Multimedia</h2>
+            </div>
+            <div class="resource-grid">
+                <div class="resource-card">
+                    <h3>Masterclass: Creando Zombies</h3>
+                    <p>
+                        Video tutorial sobre cómo desarrollar zombies únicos y memorables, 
+                        más allá del estereotipo.
+                    </p>
+                    <div class="resource-meta">
+                        <span class="meta-badge">Video</span>
+                        <span class="meta-badge">25 min</span>
+                    </div>
+                    <a href="#" class="resource-link">Ver video</a>
+                </div>
+
+                <div class="resource-card">
+                    <h3>Podcast: El Terror Psicológico</h3>
+                    <p>
+                        Serie de episodios explorando la psicología detrás de los mejores 
+                        personajes de terror.
+                    </p>
+                    <div class="resource-meta">
+                        <span class="meta-badge">Audio</span>
+                        <span class="meta-badge">Serie</span>
+                    </div>
+                    <a href="#" class="resource-link">Escuchar podcast</a>
+                </div>
+
+                <div class="resource-card">
+                    <h3>Galería de Inspiración Visual</h3>
+                    <p>
+                        Colección curada de arte conceptual, fotografías y diseños de 
+                        personajes terroríficos.
+                    </p>
+                    <div class="resource-meta">
+                        <span class="meta-badge">Galería</span>
+                        <span class="meta-badge">200+ imágenes</span>
+                    </div>
+                    <a href="#" class="resource-link">Ver galería</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Reading List -->
+        <div class="reading-list">
+            <h2>📚 Lecturas Recomendadas</h2>
+            
+            <div class="reading-item">
+                <h4>El horror sobrenatural en la literatura</h4>
+                <p class="reading-author">H.P. Lovecraft</p>
+                <p>
+                    Ensayo fundamental donde Lovecraft analiza la historia del terror literario 
+                    y explica su filosofía sobre el horror cósmico y lo desconocido.
+                </p>
+            </div>
+
+            <div class="reading-item">
+                <h4>Cuentos completos</h4>
+                <p class="reading-author">Edgar Allan Poe</p>
+                <p>
+                    Colección esencial que incluye "El Corazón Delator", "La Caída de la Casa Usher" 
+                    y otros relatos maestros del terror psicológico.
+                </p>
+            </div>
+
+            <div class="reading-item">
+                <h4>Danza Macabra</h4>
+                <p class="reading-author">Stephen King</p>
+                <p>
+                    Análisis exhaustivo de King sobre el género del terror en literatura y cine, 
+                    con reflexiones sobre qué hace funcionar a los mejores monstruos.
+                </p>
+            </div>
+
+            <div class="reading-item">
+                <h4>Artes de lo monstruoso</h4>
+                <p class="reading-author">Laura Vázquez & Diego Brodersen</p>
+                <p>
+                    Exploración académica sobre la construcción cultural del monstruo y su función 
+                    en diferentes contextos históricos y sociales.
+                </p>
+            </div>
+
+            <div class="reading-item">
+                <h4>El viaje del escritor</h4>
+                <p class="reading-author">Christopher Vogler</p>
+                <p>
+                    Aunque no es específico de terror, este libro sobre estructura narrativa y 
+                    arquetipos es invaluable para construir personajes complejos.
+                </p>
+            </div>
+
+            <div class="reading-item">
+                <h4>Historias de Terror (TikTak Draw)</h4>
+                <p class="reading-author">Colección contemporánea</p>
+                <p>
+                    Análisis moderno de creepypastas, yōkais japoneses y leyendas urbanas. 
+                    Perfecto para entender cómo funcionan los miedos en la era digital.
+                </p>
+            </div>
+        </div>
+
+        <!-- Category: Community -->
+        <div class="resource-category">
+            <div class="category-header">
+                <span class="category-icon">👥</span>
+                <h2>Comunidad y Retroalimentación</h2>
+            </div>
+            <div class="resource-grid">
+                <div class="resource-card">
+                    <h3>Foro de Discusión</h3>
+                    <p>
+                        Comparte tus personajes, recibe feedback constructivo y participa en 
+                        debates sobre técnicas narrativas.
+                    </p>
+                    <div class="resource-meta">
+                        <span class="meta-badge">Comunidad</span>
+                        <span class="meta-badge">Activo</span>
+                    </div>
+                    <a href="#" class="resource-link">Unirse al foro</a>
+                </div>
+
+                <div class="resource-card">
+                    <h3>Grupos de Crítica</h3>
+                    <p>
+                        Únete a grupos pequeños de escritores para compartir trabajo y 
+                        ofrecer crítica constructiva mutua.
+                    </p>
+                    <div class="resource-meta">
+                        <span class="meta-badge">Colaborativo</span>
+                        <span class="meta-badge">Semanal</span>
+                    </div>
+                    <a href="#" class="resource-link">Buscar grupo</a>
+                </div>
+
+                <div class="resource-card">
+                    <h3>Desafíos Mensuales</h3>
+                    <p>
+                        Participa en retos de escritura con temas específicos. Recibe feedback 
+                        y vota por tus favoritos.
+                    </p>
+                    <div class="resource-meta">
+                        <span class="meta-badge">Concurso</span>
+                        <span class="meta-badge">Mensual</span>
+                    </div>
+                    <a href="#" class="resource-link">Ver desafío actual</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        © 2025 Prótesis del horror – OVA Educativo sobre Personajes del Terror
+    </footer>
+</body>
+</html>

@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monstruo - Lo Innombrable | Prótesis del horror</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #0a2e1a 0%, #051a0f 50%, #0d1f15 100%);
+            color: #ffffff;
+            min-height: 100vh;
+        }
+
+        /* Header */
+        header {
+            padding: 1.5rem 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.6);
+            border-bottom: 1px solid rgba(50, 150, 100, 0.3);
+        }
+
+        .logo {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #ffffff;
+            text-decoration: none;
+        }
+
+        nav {
+            display: flex;
+            gap: 2.5rem;
+        }
+
+        nav a {
+            color: #a8b3cf;
+            text-decoration: none;
+            font-size: 1rem;
+            transition: color 0.3s;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: #6dd4a8;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 4rem 3rem;
+        }
+
+        /* Breadcrumb */
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 3rem;
+            font-size: 0.9rem;
+            color: #a8b3cf;
+        }
+
+        .breadcrumb a {
+            color: #a8b3cf;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .breadcrumb a:hover {
+            color: #6dd4a8;
+        }
+
+        .breadcrumb span {
+            color: #4a9d7a;
+        }
+
+        /* Hero Section - Diferente: centrado y expansivo */
+        .hero-section {
+            text-align: center;
+            background: linear-gradient(135deg, rgba(20, 80, 50, 0.3), rgba(0, 0, 0, 0.6));
+            border: 2px solid rgba(50, 150, 100, 0.4);
+            border-radius: 1.5rem;
+            padding: 5rem 3rem;
+            margin-bottom: 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at center, transparent 0%, rgba(0, 0, 0, 0.8) 100%);
+            pointer-events: none;
+        }
+
+        .character-tag {
+            display: inline-block;
+            background: rgba(50, 150, 100, 0.3);
+            border: 1px solid rgba(109, 212, 168, 0.5);
+            padding: 0.5rem 1.25rem;
+            border-radius: 0.5rem;
+            font-size: 0.9rem;
+            color: #6dd4a8;
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        .hero-section h1 {
+            font-size: 4.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: #fff;
+            text-shadow: 0 0 30px rgba(109, 212, 168, 0.5);
+            position: relative;
+            letter-spacing: 3px;
+        }
+
+        .hero-subtitle {
+            font-size: 2rem;
+            color: #6dd4a8;
+            font-style: italic;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .hero-description {
+            font-size: 1.25rem;
+            line-height: 1.9;
+            color: #d0e8de;
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        /* Featured Image */
+        .featured-image {
+            margin-bottom: 4rem;
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(50, 150, 100, 0.3);
+            border-radius: 1rem;
+            overflow: hidden;
+            height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .featured-image img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            filter: hue-rotate(10deg) saturate(1.2);
+        }
+
+        /* Quick Facts */
+        .quick-facts {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 4rem;
+        }
+
+        .fact-card {
+            background: linear-gradient(135deg, rgba(50, 150, 100, 0.2), rgba(0, 0, 0, 0.5));
+            border: 1px solid rgba(50, 150, 100, 0.4);
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .fact-card:hover {
+            border-color: rgba(109, 212, 168, 0.6);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(50, 150, 100, 0.3);
+        }
+
+        .fact-icon {
+            font-size: 2rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .fact-label {
+            font-size: 0.85rem;
+            color: #6dd4a8;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .fact-value {
+            font-size: 1.125rem;
+            color: #fff;
+            font-weight: 600;
+        }
+
+        /* Content Section */
+        .content-section {
+            background: rgba(50, 150, 100, 0.1);
+            border: 1px solid rgba(50, 150, 100, 0.3);
+            border-radius: 1rem;
+            padding: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .content-section h2 {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            color: #6dd4a8;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .content-section h2::before {
+            content: '';
+            width: 4px;
+            height: 35px;
+            background: linear-gradient(180deg, #6dd4a8 0%, #2d8b63 100%);
+            border-radius: 2px;
+        }
+
+        .content-section h3 {
+            font-size: 1.5rem;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            color: #b8e6d5;
+        }
+
+        .content-section p {
+            font-size: 1.125rem;
+            line-height: 1.8;
+            color: #d0e8de;
+            margin-bottom: 1.5rem;
+        }
+
+        .content-section ul {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 1.5rem;
+        }
+
+        .content-section li {
+            font-size: 1.125rem;
+            line-height: 1.8;
+            color: #d0e8de;
+            margin-bottom: 0.75rem;
+            padding-left: 2rem;
+            position: relative;
+        }
+
+        .content-section li::before {
+            content: '◆';
+            position: absolute;
+            left: 0;
+            color: #4a9d7a;
+            font-size: 1rem;
+        }
+
+        /* Lovecraft Quote Box */
+        .lovecraft-box {
+            background: rgba(0, 0, 0, 0.6);
+            border: 2px solid rgba(109, 212, 168, 0.4);
+            border-radius: 1rem;
+            padding: 2.5rem;
+            margin: 3rem 0;
+            position: relative;
+        }
+
+        .lovecraft-box::before {
+            content: '"';
+            position: absolute;
+            top: -20px;
+            left: 20px;
+            font-size: 6rem;
+            color: rgba(109, 212, 168, 0.3);
+            font-family: Georgia, serif;
+        }
+
+        .lovecraft-box p {
+            font-size: 1.25rem;
+            line-height: 1.9;
+            color: #d0e8de;
+            font-style: italic;
+            margin-bottom: 1rem;
+        }
+
+        .lovecraft-author {
+            font-size: 1rem;
+            color: #6dd4a8;
+            text-align: right;
+            font-style: normal;
+            font-weight: 600;
+        }
+
+        /* Types Grid */
+        .types-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .type-card {
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(50, 150, 100, 0.3);
+            border-radius: 0.75rem;
+            padding: 2rem;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .type-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(180deg, #6dd4a8, #2d8b63);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .type-card:hover {
+            background: rgba(50, 150, 100, 0.15);
+            border-color: rgba(109, 212, 168, 0.5);
+            transform: translateY(-5px);
+        }
+
+        .type-card:hover::before {
+            opacity: 1;
+        }
+
+        .type-card h4 {
+            font-size: 1.25rem;
+            color: #6dd4a8;
+            margin-bottom: 1rem;
+        }
+
+        .type-card p {
+            font-size: 1rem;
+            line-height: 1.7;
+            color: #d0e8de;
+        }
+
+        /* Cosmic Horror Section */
+        .cosmic-section {
+            background: linear-gradient(135deg, rgba(20, 80, 50, 0.3), rgba(0, 0, 0, 0.7));
+            border: 2px solid rgba(50, 150, 100, 0.5);
+            border-radius: 1rem;
+            padding: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .cosmic-section h2 {
+            font-size: 2rem;
+            color: #6dd4a8;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .cosmic-principles {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .cosmic-principle {
+            background: rgba(0, 0, 0, 0.5);
+            border-left: 4px solid #4a9d7a;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+        }
+
+        .cosmic-principle h4 {
+            font-size: 1.125rem;
+            color: #6dd4a8;
+            margin-bottom: 0.75rem;
+        }
+
+        .cosmic-principle p {
+            font-size: 1rem;
+            line-height: 1.7;
+            color: #d0e8de;
+        }
+
+        /* Highlight Box */
+        .highlight-box {
+            background: linear-gradient(135deg, rgba(50, 150, 100, 0.2), rgba(0, 0, 0, 0.6));
+            border: 1px solid rgba(109, 212, 168, 0.4);
+            border-radius: 0.75rem;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+
+        .highlight-box h4 {
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+            color: #6dd4a8;
+        }
+
+        .highlight-box p {
+            font-size: 1rem;
+            line-height: 1.7;
+            color: #d0e8de;
+        }
+
+        /* Exercise Section */
+        .exercise-section {
+            background: linear-gradient(135deg, rgba(50, 150, 100, 0.15), rgba(0, 0, 0, 0.6));
+            border: 2px solid rgba(50, 150, 100, 0.4);
+            border-radius: 1rem;
+            padding: 3rem;
+            margin-bottom: 4rem;
+        }
+
+        .exercise-section h2 {
+            font-size: 2rem;
+            color: #6dd4a8;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .exercise-steps {
+            display: grid;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .exercise-step {
+            background: rgba(0, 0, 0, 0.5);
+            border-left: 4px solid #4a9d7a;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+        }
+
+        .exercise-step h4 {
+            font-size: 1.125rem;
+            color: #6dd4a8;
+            margin-bottom: 0.75rem;
+        }
+
+        .exercise-step p {
+            font-size: 1rem;
+            line-height: 1.7;
+            color: #d0e8de;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 1rem;
+            color: #6dd4a8;
+            margin-bottom: 0.75rem;
+            font-weight: 600;
+        }
+
+        .form-group textarea {
+            width: 100%;
+            min-height: 120px;
+            padding: 1rem;
+            background: rgba(0, 0, 0, 0.6);
+            border: 1px solid rgba(50, 150, 100, 0.5);
+            border-radius: 0.5rem;
+            color: #fff;
+            font-family: inherit;
+            font-size: 1rem;
+            resize: vertical;
+        }
+
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #6dd4a8;
+            background: rgba(20, 80, 50, 0.3);
+        }
+
+        .form-group textarea::placeholder {
+            color: #5a8a6f;
+        }
+
+        /* Navigation Buttons */
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 4rem;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border-radius: 0.5rem;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #6dd4a8, #2d8b63);
+            color: #ffffff;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(109, 212, 168, 0.4);
+        }
+
+        .btn-secondary {
+            background: rgba(50, 150, 100, 0.3);
+            border: 1px solid rgba(109, 212, 168, 0.5);
+            color: #ffffff;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(50, 150, 100, 0.5);
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 3rem 2rem;
+            color: #5a8a6f;
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(50, 150, 100, 0.3);
+            margin-top: 4rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            header {
+                padding: 1rem 1.5rem;
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            nav {
+                gap: 1.5rem;
+                font-size: 0.9rem;
+            }
+
+            .container {
+                padding: 2rem 1.5rem;
+            }
+
+            .hero-section {
+                padding: 3rem 2rem;
+            }
+
+            .hero-section h1 {
+                font-size: 2.5rem;
+            }
+
+            .quick-facts {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .types-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="index.html" class="logo">Prótesis del horror</a>
+        <nav>
+            <a href="index.html">Inicio</a>
+            <a href="teoria.html">Teoría</a>
+            <a href="personajes.html" class="active">Personajes</a>
+            <a href="actividades.html">Actividades</a>
+            <a href="recursos.html">Recursos</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <!-- Breadcrumb -->
+        <div class="breadcrumb">
+            <a href="index.html">Inicio</a>
+            <span>›</span>
+            <a href="personajes.html">Personajes</a>
+            <span>›</span>
+            <span>Monstruo</span>
+        </div>
+
+        <!-- Hero Section -->
+        <div class="hero-section">
+            <span class="character-tag">HORROR CÓSMICO</span>
+            <h1>MONSTRUO</h1>
+            <p class="hero-subtitle">Lo Innombrable</p>
+            <p class="hero-description">
+                El monstruo es aquello que no debería existir. Criatura que desafía las leyes de la naturaleza, 
+                la lógica y la razón. Su sola presencia es una afrenta al orden del universo. No es humano, 
+                nunca lo fue, y nunca podrá serlo. Es lo Otro absoluto, lo incomprensible, lo que hace 
+                tambalearse los cimientos de nuestra realidad.
+            </p>
+        </div>
+
+        <!-- Featured Image -->
+        <div class="featured-image">
+            <img src="static/img/personajes/monstruo.jpg" alt="Monstruo">
+        </div>
+
+        <!-- Quick Facts -->
+        <div class="quick-facts">
+            <div class="fact-card">
+                <div class="fact-icon">🌀</div>
+                <div class="fact-label">Conciencia</div>
+                <div class="fact-value">Incomprensible</div>
+            </div>
+            <div class="fact-card">
+                <div class="fact-icon">🎯</div>
+                <div class="fact-label">Motivación</div>
+                <div class="fact-value">Alien/Instintiva</div>
+            </div>
+            <div class="fact-card">
+                <div class="fact-icon">💀</div>
+                <div class="fact-label">Origen</div>
+                <div class="fact-value">Otro Mundo/Dimensión</div>
+            </div>
+            <div class="fact-card">
+                <div class="fact-icon">🔮</div>
+                <div class="fact-label">Debilidad</div>
+                <div class="fact-value">Variable/Desconocida</div>
+            </div>
+        </div>
+
+        <!-- Lovecraft Quote -->
+        <div class="lovecraft-box">
+            <p>
+                La emoción más antigua y más intensa de la humanidad es el miedo, y el más antiguo 
+                y más intenso de los miedos es el miedo a lo desconocido.
+            </p>
+            <div class="lovecraft-author">— H.P. Lovecraft</div>
+        </div>
+
+        <!-- ¿Qué Define? -->
+        <div class="content-section">
+            <h2>¿Qué Define al Monstruo?</h2>
+            <p>
+                A diferencia de los otros arquetipos, el "monstruo" es una categoría amplia que engloba 
+                todo aquello que es fundamentalmente Otro. No es humano que se transformó (como vampiro o zombie), 
+                ni humano que actúa monstruosamente (como asesino). Es algo completamente ajeno.
+            </p>
+
+            <h3>Características Fundamentales</h3>
+            <ul>
+                <li><strong>Otredad absoluta:</strong> No comparte nuestra biología, evolución ni lógica. 
+                Es fundamentalmente diferente.</li>
+                <li><strong>Violación de leyes naturales:</strong> Su existencia misma desafía lo que 
+                creemos posible en el universo.</li>
+                <li><strong>Forma aberrante:</strong> A menudo indescriptible. Tentáculos donde no deberían, 
+                geometrías imposibles, combinaciones grotescas.</li>
+                <li><strong>Incomprensibilidad:</strong> No podemos entender sus motivaciones porque 
+                opera bajo lógica completamente alien.</li>
+                <li><strong>Escala:</strong> Puede ser diminuto o cósmico. El tamaño no define al monstruo, 
+                sino su naturaleza ajena.</li>
+                <li><strong>Terror existencial:</strong> Su presencia implica que el universo es más 
+                extraño y terrible de lo que creíamos.</li>
+            </ul>
+
+            <div class="highlight-box">
+                <h4>🌌 La Tradición Lovecraftiana</h4>
+                <p>
+                    H.P. Lovecraft perfeccionó el concepto del monstruo cósmico: entidades tan antiguas 
+                    y vastas que la humanidad es irrelevante para ellas. Cthulhu, Azathoth, Yog-Sothoth... 
+                    No son malvados en sentido moral - son completamente indiferentes. Esa indiferencia 
+                    es más aterradora que cualquier malicia.
+                </p>
+            </div>
+        </div>
+
+        <!-- Horror Cósmico -->
+        <div class="cosmic-section">
+            <h2>🌌 Principios del Horror Cósmico</h2>
+            <p style="text-align: center; color: #d0e8de; margin-bottom: 2rem;">
+                El monstruo cósmico funciona bajo principios específicos que lo hacen único:
+            </p>
+
+            <div class="cosmic-principles">
+                <div class="cosmic-principle">
+                    <h4>1. Insignificancia Humana</h4>
+                    <p>
+                        El universo es vasto, antiguo e indiferente. La humanidad no es especial ni central. 
+                        Somos accidente cósmico en planeta insignificante. El monstruo nos recuerda esto.
+                    </p>
+                </div>
+
+                <div class="cosmic-principle">
+                    <h4>2. Conocimiento Prohibido</h4>
+                    <p>
+                        Comprender al monstruo es peligroso. El conocimiento de su verdadera naturaleza 
+                        puede destruir la mente humana. Algunos secretos no están hechos para nosotros.
+                    </p>
+                </div>
+
+                <div class="cosmic-principle">
+                    <h4>3. Inevitabilidad</h4>
+                    <p>
+                        No puedes vencer al monstruo cósmico. En el mejor caso, puedes retrasarlo o 
+                        escapar temporalmente. La victoria final es imposible porque opera en escala 
+                        incomprensible para nosotros.
+                    </p>
+                </div>
+
+                <div class="cosmic-principle">
+                    <h4>4. Indiferencia, No Malicia</h4>
+                    <p>
+                        El monstruo cósmico no nos odia. Ni siquiera nos nota realmente. Somos insectos 
+                        para él. Esta indiferencia es más aterradora que cualquier odio - al menos el odio 
+                        implica que importamos.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tipos -->
+        <div class="content-section">
+            <h2>Tipos de Monstruos</h2>
+
+            <div class="types-grid">
+                <div class="type-card">
+                    <h4>🦑 Monstruo Cósmico</h4>
+                    <p>
+                        La criatura lovecraftiana. Antigua, vasta, incomprensible. Existe en dimensiones 
+                        que no podemos percibir completamente. Cthulhu, Azathoth. Solo verlo puede destruir la cordura.
+                    </p>
+                </div>
+
+                <div class="type-card">
+                    <h4>🧬 Monstruo Científico</h4>
+                    <p>
+                        Resultado de experimento, mutación o ingeniería genética. Frankenstein, La Mosca, 
+                        las criaturas de "El Abismo". El humano jugando a ser dios crea abominación.
+                    </p>
+                </div>
+
+                <div class="type-card">
+                    <h4>🌊 Monstruo Primordial</h4>
+                    <p>
+                        Sobreviviente de era prehistórica. Godzilla, el monstruo del Lago Ness. 
+                        Representa naturaleza indomable que existía antes de nosotros y sobrevivirá después.
+                    </p>
+                </div>
+
+                <div class="type-card">
+                    <h4>👽 Monstruo Extraterrestre</h4>
+                    <p>
+                        De otro planeta. Alien de Ridley Scott, La Cosa. No solo extranjero geográficamente 
+                        sino biológicamente. Evolución completamente diferente a la terrestre.
+                    </p>
+                </div>
+
+                <div class="type-card">
+                    <h4>🕳️ Monstruo Dimensional</h4>
+                    <p>
+                        De otra dimensión o realidad. No sigue nuestras leyes físicas. Puede aparecer y 
+                        desaparecer, ignorar gravedad, existir en múltiples lugares simultáneamente.
+                    </p>
+                </div>
+
+                <div class="type-card">
+                    <h4>🦴 Monstruo Compuesto</h4>
+                    <p>
+                        Fusión aberrante de múltiples criaturas. Quimera, híbridos grotescos. 
+                        Horror body de Cronenberg. La naturaleza violada, creando lo que nunca debería existir.
+                    </p>
+                </div>
+
+                <div class="type-card">
+                    <h4>🌲 Monstruo Natural</h4>
+                    <p>
+                        Depredador supremo. Tiburón de Spielberg, oso de "The Revenant". Animal real 
+                        pero en contexto que lo vuelve implacable y aterrador. Naturaleza en su forma más brutal.
+                    </p>
+                </div>
+
+                <div class="type-card">
+                    <h4>🎭 Monstruo Metamórfico</h4>
+                    <p>
+                        Cambia de forma, imita a otros. La Cosa de Carpenter, los Cambiantes. 
+                        Terror viene de no poder confiar en lo que ves. Paranoia constante.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Claves para Crear -->
+        <div class="content-section">
+            <h2>Claves para Crear un Monstruo Memorable</h2>
+
+            <h3>1. Menos es Más (Sugestión)</h3>
+            <p>
+                Lovecraft raramente describía completamente a sus monstruos. Usaba términos vagos: 
+                "indescriptible", "aberrante", "geometría non-euclidiana". ¿Por qué?
+            </p>
+            <ul>
+                <li>La imaginación del lector es más aterradora que cualquier descripción específica</li>
+                <li>Lo parcialmente visto es más inquietante que lo completamente revelado</li>
+                <li>Describe reacciones emocionales, no física detallada</li>
+                <li>"Su forma era tal que mirarlo causaba náusea" > "Tenía seis tentáculos verdes"</li>
+            </ul>
+
+            <h3>2. Reglas Consistentes (Pero Misteriosas)</h3>
+            <p>
+                Aunque el monstruo sea incomprensible, debe tener lógica interna:
+            </p>
+            <ul>
+                <li>¿De dónde viene? (no necesitas explicarlo, pero debes saberlo)</li>
+                <li>¿Qué quiere? (aunque sea incomprensible para humanos)</li>
+                <li>¿Cómo interactúa con nuestro mundo?</li>
+                <li>¿Qué limitaciones tiene? (incluso Cthulhu puede ser "atrapado")</li>
+            </ul>
+
+            <h3>3. Escala Apropiada</h3>
+            <p>
+                Considera el alcance de tu monstruo:
+            </p>
+            <ul>
+                <li><strong>Personal:</strong> Acecha a individuo específico (La Cosa en el lago)</li>
+                <li><strong>Local:</strong> Amenaza pueblo o ciudad (Godzilla)</li>
+                <li><strong>Global:</strong> Peligro para toda la humanidad (invasión alien)</li>
+                <li><strong>Cósmico:</strong> Amenaza existencial al universo mismo (Azathoth)</li>
+            </ul>
+
+            <h3>4. El Factor de Incomprensibilidad</h3>
+            <p>
+                Decide cuánto pueden entender los personajes:
+            </p>
+            <ul>
+                <li>Monstruo completamente inexplicable (máximo misterio, máximo terror)</li>
+                <li>Monstruo con origen/naturaleza parcialmente comprensible</li>
+                <li>Monstruo que puede ser "entendido" pero no vencido</li>
+                <li>Monstruo con debilidad específica que puede descubrirse</li>
+            </ul>
+
+            <div class="highlight-box">
+                <h4>💡 El Efecto "Alien"</h4>
+                <p>
+                    La película "Alien" (1979) es masterclass de diseño de monstruos. El Xenomorfo es:
+                    - Visualmente único pero plausible biológicamente<br>
+                    - Perfectamente adaptado para cazar humanos<br>
+                    - Revelado gradualmente (solo vemos partes hasta clímax)<br>
+                    - Tiene ciclo de vida comprensible pero grotesco<br>
+                    - Combina elementos sexuales y violentos de manera inquietante
+                </p>
+            </div>
+
+            <h3>5. Impacto Psicológico</h3>
+            <p>
+                El mejor monstruo afecta la mente de los personajes (y lectores):
+            </p>
+            <ul>
+                <li>Personajes que lo ven quedan traumatizados</li>
+                <li>Conocerlo cambia cómo ven el mundo</li>
+                <li>Algunos pueden volverse locos o suicidarse</li>
+                <li>La experiencia es transformativa e irreversible</li>
+            </ul>
+        </div>
+
+        <!-- Exercise Section -->
+        <div class="exercise-section">
+            <h2>✍️ Ejercicio de Creación</h2>
+            <p style="text-align: center; color: #d0e8de; margin-bottom: 2rem;">
+                Diseña tu propio monstruo. Piensa más allá de "tiene tentáculos y es grande".
+            </p>
+
+            <div class="exercise-steps">
+                <div class="exercise-step">
+                    <h4>Paso 1: Origen y Naturaleza</h4>
+                    <p>¿De dónde viene? ¿Es de este mundo, otra dimensión, el espacio, las profundidades oceánicas?</p>
+                </div>
+                <div class="exercise-step">
+                    <h4>Paso 2: Lo Que Lo Hace Alien</h4>
+                    <p>¿Qué tiene que desafía nuestra comprensión? ¿Geometría imposible? ¿Biología aberrante?</p>
+                </div>
+                <div class="exercise-step">
+                    <h4>Paso 3: Cómo Se Percibe</h4>
+                    <p>¿Cómo reaccionan los que lo ven? ¿Qué sensaciones/emociones causa?</p>
+                </div>
+                <div class="exercise-step">
+                    <h4>Paso 4: Su Propósito</h4>
+                    <p>¿Qué busca? (aunque sea incomprensible para humanos)</p>
+                </div>
+            </div>
+
+            <form>
+                <div class="form-group">
+                    <label>Describe tu monstruo (200-300 palabras)</label>
+                    <textarea placeholder="Ej: La criatura no tiene forma fija. Los testigos describen algo que 'no debería poder moverse así', algo que existe en más dimensiones de las que podemos percibir..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>¿Cómo afecta psicológicamente a quien lo encuentra?</label>
+                    <textarea placeholder="Los sobrevivientes nunca vuelven a ser los mismos. Hablan de..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Escribe el primer encuentro con tu monstruo</label>
+                    <textarea placeholder="Usa sugestión y reacciones emocionales más que descripción directa..."></textarea>
+                </div>
+            </form>
+        </div>
+
+        <!-- Navigation -->
+        <div class="nav-buttons">
+            <a href="asesino.html" class="btn btn-secondary">← Asesino</a>
+            <a href="espiritu.html" class="btn btn-primary">Espíritu →</a>
+        </div>
+    </div>
+
+    <footer>
+        © 2025 Prótesis del horror – OVA Educativo sobre Personajes del Terror
+    </footer>
+</body>
+</html>

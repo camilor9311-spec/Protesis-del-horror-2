@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vampiro - El Depredador Inmortal | Prótesis del horror</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #1a0a0a 0%, #2d0a1f 50%, #1a0a2e 100%);
+            color: #ffffff;
+            min-height: 100vh;
+        }
+
+        /* Header */
+        header {
+            padding: 1.5rem 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.5);
+            border-bottom: 1px solid rgba(139, 0, 0, 0.3);
+        }
+
+        .logo {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #ffffff;
+            text-decoration: none;
+        }
+
+        nav {
+            display: flex;
+            gap: 2.5rem;
+        }
+
+        nav a {
+            color: #a8b3cf;
+            text-decoration: none;
+            font-size: 1rem;
+            transition: color 0.3s;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: #ff4458;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 4rem 3rem;
+        }
+
+        /* Breadcrumb */
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 3rem;
+            font-size: 0.9rem;
+            color: #a8b3cf;
+        }
+
+        .breadcrumb a {
+            color: #a8b3cf;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .breadcrumb a:hover {
+            color: #ff4458;
+        }
+
+        .breadcrumb span {
+            color: #ff4458;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            background: linear-gradient(135deg, rgba(139, 0, 0, 0.2), rgba(0, 0, 0, 0.5));
+            border: 1px solid rgba(139, 0, 0, 0.3);
+            border-radius: 1.5rem;
+            padding: 4rem;
+            margin-bottom: 4rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y="50" font-size="80" opacity="0.05">🧛</text></svg>');
+            background-size: 200px;
+            background-position: center;
+            background-repeat: no-repeat;
+            pointer-events: none;
+        }
+
+        .character-tag {
+            display: inline-block;
+            background: rgba(139, 0, 0, 0.3);
+            border: 1px solid rgba(255, 68, 88, 0.5);
+            padding: 0.5rem 1.25rem;
+            border-radius: 0.5rem;
+            font-size: 0.9rem;
+            color: #ff4458;
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        .hero-section h1 {
+            font-size: 4rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: #fff;
+            text-shadow: 0 0 20px rgba(255, 68, 88, 0.5);
+            position: relative;
+        }
+
+        .hero-subtitle {
+            font-size: 1.75rem;
+            color: #ff4458;
+            font-style: italic;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .hero-description {
+            font-size: 1.25rem;
+            line-height: 1.9;
+            color: #e0d0d0;
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        /* Image Gallery */
+        .image-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .gallery-item {
+            background: rgba(139, 0, 0, 0.1);
+            border: 1px solid rgba(139, 0, 0, 0.3);
+            border-radius: 1rem;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-5px);
+            border-color: rgba(255, 68, 88, 0.5);
+            box-shadow: 0 10px 30px rgba(139, 0, 0, 0.5);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+        }
+
+        .gallery-caption {
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .gallery-caption h3 {
+            font-size: 1.25rem;
+            color: #ff4458;
+            margin-bottom: 0.5rem;
+        }
+
+        .gallery-caption p {
+            font-size: 0.95rem;
+            color: #c5d0e6;
+        }
+
+        /* Quick Facts */
+        .quick-facts {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 4rem;
+        }
+
+        .fact-card {
+            background: linear-gradient(135deg, rgba(139, 0, 0, 0.2), rgba(0, 0, 0, 0.4));
+            border: 1px solid rgba(139, 0, 0, 0.4);
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .fact-card:hover {
+            border-color: rgba(255, 68, 88, 0.6);
+            transform: translateY(-3px);
+        }
+
+        .fact-icon {
+            font-size: 2rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .fact-label {
+            font-size: 0.85rem;
+            color: #ff4458;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .fact-value {
+            font-size: 1.125rem;
+            color: #fff;
+            font-weight: 600;
+        }
+
+        /* Content Section */
+        .content-section {
+            background: rgba(139, 0, 0, 0.1);
+            border: 1px solid rgba(139, 0, 0, 0.3);
+            border-radius: 1rem;
+            padding: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .content-section h2 {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            color: #ff4458;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .content-section h2::before {
+            content: '';
+            width: 4px;
+            height: 35px;
+            background: linear-gradient(180deg, #ff4458 0%, #8b0000 100%);
+            border-radius: 2px;
+        }
+
+        .content-section h3 {
+            font-size: 1.5rem;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            color: #ffc0c0;
+        }
+
+        .content-section p {
+            font-size: 1.125rem;
+            line-height: 1.8;
+            color: #e0d0d0;
+            margin-bottom: 1.5rem;
+        }
+
+        .content-section ul {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 1.5rem;
+        }
+
+        .content-section li {
+            font-size: 1.125rem;
+            line-height: 1.8;
+            color: #e0d0d0;
+            margin-bottom: 0.75rem;
+            padding-left: 2rem;
+            position: relative;
+        }
+
+        .content-section li::before {
+            content: '🩸';
+            position: absolute;
+            left: 0;
+            font-size: 1rem;
+        }
+
+        /* Dual Column Section */
+        .dual-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .column-card {
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(139, 0, 0, 0.3);
+            border-radius: 0.75rem;
+            padding: 2rem;
+        }
+
+        .column-card h4 {
+            font-size: 1.25rem;
+            color: #ff4458;
+            margin-bottom: 1rem;
+        }
+
+        .column-card p,
+        .column-card ul {
+            font-size: 1rem;
+            line-height: 1.7;
+            color: #e0d0d0;
+        }
+
+        .column-card ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .column-card li {
+            margin-bottom: 0.5rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .column-card li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: #ff4458;
+        }
+
+        /* Variations Grid */
+        .variations-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .variation-card {
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(139, 0, 0, 0.3);
+            border-radius: 0.75rem;
+            padding: 2rem;
+            transition: all 0.3s;
+        }
+
+        .variation-card:hover {
+            background: rgba(139, 0, 0, 0.2);
+            border-color: rgba(255, 68, 88, 0.5);
+            transform: translateY(-5px);
+        }
+
+        .variation-card h4 {
+            font-size: 1.25rem;
+            color: #ff4458;
+            margin-bottom: 1rem;
+        }
+
+        .variation-card p {
+            font-size: 1rem;
+            line-height: 1.7;
+            color: #e0d0d0;
+        }
+
+        /* Highlight Box */
+        .highlight-box {
+            background: linear-gradient(135deg, rgba(139, 0, 0, 0.2), rgba(0, 0, 0, 0.5));
+            border: 1px solid rgba(255, 68, 88, 0.4);
+            border-radius: 0.75rem;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+
+        .highlight-box h4 {
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+            color: #ff4458;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .highlight-box p {
+            font-size: 1rem;
+            line-height: 1.7;
+            color: #e0d0d0;
+        }
+
+        /* Quote Section */
+        .quote-section {
+            background: rgba(0, 0, 0, 0.5);
+            border-left: 4px solid #ff4458;
+            border-radius: 0.5rem;
+            padding: 2rem 2.5rem;
+            margin: 3rem 0;
+            font-style: italic;
+        }
+
+        .quote-section p {
+            font-size: 1.25rem;
+            line-height: 1.8;
+            color: #e0d0d0;
+            margin-bottom: 1rem;
+        }
+
+        .quote-author {
+            font-size: 1rem;
+            color: #ff4458;
+            text-align: right;
+            font-style: normal;
+        }
+
+        /* Exercise Section */
+        .exercise-section {
+            background: linear-gradient(135deg, rgba(139, 0, 0, 0.15), rgba(0, 0, 0, 0.5));
+            border: 2px solid rgba(139, 0, 0, 0.4);
+            border-radius: 1rem;
+            padding: 3rem;
+            margin-bottom: 4rem;
+        }
+
+        .exercise-section h2 {
+            font-size: 2rem;
+            color: #ff4458;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .exercise-steps {
+            display: grid;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .exercise-step {
+            background: rgba(0, 0, 0, 0.4);
+            border-left: 4px solid #ff4458;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+        }
+
+        .exercise-step h4 {
+            font-size: 1.125rem;
+            color: #ff4458;
+            margin-bottom: 0.75rem;
+        }
+
+        .exercise-step p {
+            font-size: 1rem;
+            line-height: 1.7;
+            color: #e0d0d0;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 1rem;
+            color: #ff4458;
+            margin-bottom: 0.75rem;
+            font-weight: 600;
+        }
+
+        .form-group textarea {
+            width: 100%;
+            min-height: 120px;
+            padding: 1rem;
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(139, 0, 0, 0.5);
+            border-radius: 0.5rem;
+            color: #fff;
+            font-family: inherit;
+            font-size: 1rem;
+            resize: vertical;
+        }
+
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #ff4458;
+            background: rgba(139, 0, 0, 0.2);
+        }
+
+        .form-group textarea::placeholder {
+            color: #a08080;
+        }
+
+        /* Navigation Buttons */
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 4rem;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border-radius: 0.5rem;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #ff4458, #8b0000);
+            color: #ffffff;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(255, 68, 88, 0.4);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 68, 88, 0.3);
+            color: #ffffff;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(139, 0, 0, 0.3);
+            border-color: rgba(255, 68, 88, 0.5);
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 3rem 2rem;
+            color: #a08080;
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(139, 0, 0, 0.3);
+            margin-top: 4rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .dual-column {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 1rem 1.5rem;
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            nav {
+                gap: 1.5rem;
+                font-size: 0.9rem;
+            }
+
+            .container {
+                padding: 2rem 1.5rem;
+            }
+
+            .hero-section {
+                padding: 2rem;
+            }
+
+            .hero-section h1 {
+                font-size: 2.5rem;
+            }
+
+            .quick-facts {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .image-gallery,
+            .variations-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="index.html" class="logo">Prótesis del horror</a>
+        <nav>
+            <a href="index.html">Inicio</a>
+            <a href="teoria.html">Teoría</a>
+            <a href="personajes.html" class="active">Personajes</a>
+            <a href="actividades.html">Actividades</a>
+            <a href="recursos.html">Recursos</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <!-- Breadcrumb -->
+        <div class="breadcrumb">
+            <a href="index.html">Inicio</a>
+            <span>›</span>
+            <a href="personajes.html">Personajes</a>
+            <span>›</span>
+            <span>Vampiro</span>
+        </div>
+
+        <!-- Hero Section -->
+        <div class="hero-section">
+            <span class="character-tag">ARQUETIPO ARISTOCRÁTICO</span>
+            <h1>Vampiro</h1>
+            <p class="hero-subtitle">El Depredador Inmortal</p>
+            <p class="hero-description">
+                El vampiro es el aristócrata de las tinieblas. Elegante, seductor, eterno. 
+                Representa el parasitismo refinado, la inmortalidad conseguida a costa de otros, 
+                y la tentación oscura del poder sin límites. A diferencia del zombie, el vampiro 
+                es plenamente consciente, lo que hace su monstruosidad aún más inquietante.
+            </p>
+        </div>
+
+        <!-- Quick Facts -->
+        <div class="quick-facts">
+            <div class="fact-card">
+                <div class="fact-icon">🧠</div>
+                <div class="fact-label">Conciencia</div>
+                <div class="fact-value">Plena y Evolucionada</div>
+            </div>
+            <div class="fact-card">
+                <div class="fact-icon">🎯</div>
+                <div class="fact-label">Motivación</div>
+                <div class="fact-value">Supervivencia/Placer</div>
+            </div>
+            <div class="fact-card">
+                <div class="fact-icon">💀</div>
+                <div class="fact-label">Origen</div>
+                <div class="fact-value">Maldición/Transformación</div>
+            </div>
+            <div class="fact-card">
+                <div class="fact-icon">☀️</div>
+                <div class="fact-label">Debilidad</div>
+                <div class="fact-value">Luz Solar/Estaca</div>
+            </div>
+        </div>
+
+        <!-- Quote -->
+        <div class="quote-section">
+            <p>
+                "Escucha. La noche que te rodea es muy larga, y tú eres joven."
+            </p>
+            <div class="quote-author">— Anne Rice, Entrevista con el Vampiro</div>
+        </div>
+
+        <!-- ¿Qué Define? -->
+        <div class="content-section">
+            <h2>¿Qué Define al Vampiro?</h2>
+            <p>
+                El vampiro es quizás el monstruo más complejo y fascinante del panteón del terror. 
+                A lo largo de los siglos ha evolucionado desde demonio vil hasta antihéroe romántico, 
+                pero siempre mantiene sus elementos esenciales.
+            </p>
+
+            <h3>Características Fundamentales</h3>
+            <ul>
+                <li><strong>Inmortalidad:</strong> No envejece, ha vivido décadas o siglos. 
+                Tiene perspectiva histórica que los humanos carecen.</li>
+                <li><strong>Necesidad de sangre:</strong> Debe alimentarse de la vida de otros para 
+                mantener su propia existencia. Parasitismo elegante.</li>
+                <li><strong>Consciencia plena:</strong> A diferencia del zombie, el vampiro es 
+                completamente consciente de sus actos. Esto implica responsabilidad moral.</li>
+                <li><strong>Seducción:</strong> Atrae a sus víctimas. El encuentro con un vampiro 
+                puede ser deseado, no solo temido.</li>
+                <li><strong>Dualidad luz/oscuridad:</strong> Criatura de la noche, vulnerable a la luz del día. 
+                Simbolismo de lo oculto vs. lo revelado.</li>
+                <li><strong>Jerarquía y clase:</strong> Tradicionalmente asociado con aristocracia, 
+                poder y refinamiento cultural.</li>
+            </ul>
+
+            <div class="highlight-box">
+                <h4>🦇 Evolución del Arquetipo</h4>
+                <p>
+                    El vampiro ha cambiado dramáticamente: de la bestia horripilante de "Nosferatu" (1922) 
+                    al romántico atormentado de "Entrevista con el Vampiro" (1976), hasta los vampiros 
+                    brillantes y adolescentes del siglo XXI. Cada época reimagina al vampiro según sus propias ansiedades y deseos.
+                </p>
+            </div>
+        </div>
+
+        <!-- Dualidad -->
+        <div class="content-section">
+            <h2>La Dualidad del Vampiro</h2>
+            <p>
+                El vampiro existe en constante tensión entre opuestos. Esta dualidad es lo que lo hace 
+                tan narrativamente rico:
+            </p>
+
+            <div class="dual-column">
+                <div class="column-card">
+                    <h4>🌙 Aspectos Oscuros</h4>
+                    <ul>
+                        <li>Depredador sin remordimientos</li>
+                        <li>Asesino serial elegante</li>
+                        <li>Corruptor de inocentes</li>
+                        <li>Parásito que drena vida</li>
+                        <li>Monstruo que rechaza la humanidad</li>
+                    </ul>
+                </div>
+
+                <div class="column-card">
+                    <h4>✨ Aspectos Seductores</h4>
+                    <ul>
+                        <li>Poder e inmortalidad</li>
+                        <li>Belleza eterna</li>
+                        <li>Libertad de convenciones morales</li>
+                        <li>Conocimiento de siglos</li>
+                        <li>Pasión sin límites</li>
+                    </ul>
+                </div>
+            </div>
+
+            <p style="margin-top: 2rem;">
+                Esta ambigüedad moral es crucial. El vampiro puede ser tanto villano monstruoso como 
+                figura trágica. Algunos vampiros abrazan su naturaleza; otros la lamentan. Esta 
+                variedad permite infinitas interpretaciones del arquetipo.
+            </p>
+        </div>
+
+        <!-- Temas que Encarna -->
+        <div class="content-section">
+            <h2>Temas que Encarna</h2>
+
+            <h3>1. Inmortalidad y su Precio</h3>
+            <p>
+                El vampiro vive eternamente, pero a costa de convertirse en depredador. ¿Vale la pena? 
+                Ver morir a todos los que amas, perder tu humanidad, existir en las sombras... 
+                La inmortalidad se convierte en maldición, no bendición.
+            </p>
+
+            <h3>2. Seducción y Poder</h3>
+            <p>
+                El vampiro seduce antes de matar. Representa el peligro del poder carismático, 
+                de aquello que nos atrae precisamente porque sabemos que es peligroso. 
+                El consentimiento difuso entre víctima y vampiro añade complejidad moral.
+            </p>
+
+            <h3>3. Clase Social y Parasitismo</h3>
+            <p>
+                Tradicionalmente aristocrático, el vampiro es metáfora perfecta de las clases altas 
+                que "sangran" a los de abajo. Drácula es literalmente noble que se alimenta de campesinos. 
+                Marx mismo usó metáforas vampíricas para describir el capitalismo.
+            </p>
+
+            <h3>4. Sexualidad y Tabú</h3>
+            <p>
+                El mordisco vampírico siempre ha tenido connotaciones eróticas. Penetración, fluidos corporales, 
+                intimidad nocturna... El vampiro permite explorar sexualidad fuera de normas sociales, 
+                especialmente en épocas más reprimidas.
+            </p>
+
+            <h3>5. Identidad y Transformación</h3>
+            <p>
+                Convertirse en vampiro es muerte y renacimiento. Pierdes tu vida anterior pero ganas otra. 
+                Metáfora potente para cualquier transformación radical de identidad: adolescencia, 
+                salir del clóset, inmigración, trauma que te cambia para siempre.
+            </p>
+        </div>
+
+        <!-- Variaciones -->
+        <div class="content-section">
+            <h2>Arquetipos y Variaciones</h2>
+
+            <div class="variations-grid">
+                <div class="variation-card">
+                    <h4>🏰 Vampiro Clásico (Drácula)</h4>
+                    <p>
+                        El aristócrata antiguo. Acento extranjero, castillo remoto, poder hipnótico. 
+                        Representa lo exótico y amenazante. Refinado pero monstruoso. No busca redención.
+                    </p>
+                </div>
+
+                <div class="variation-card">
+                    <h4>💔 Vampiro Romántico</h4>
+                    <p>
+                        Atormentado por su naturaleza. Lucha contra el instinto, busca alternativas a matar. 
+                        Louis de "Entrevista con el Vampiro" es el prototipo. Genera empatía del lector.
+                    </p>
+                </div>
+
+                <div class="variation-card">
+                    <h4>😈 Vampiro Hedonista</h4>
+                    <p>
+                        Abraza completamente su naturaleza. No tiene remordimientos. Lestat es ejemplo perfecto. 
+                        Disfruta de la inmortalidad, el poder, la caza. Villano carismático.
+                    </p>
+                </div>
+
+                <div class="variation-card">
+                    <h4>🧛 Nosferatu</h4>
+                    <p>
+                        La bestia horrible. No hay glamour ni seducción, solo horror puro. 
+                        Representa enfermedad, plaga, muerte sin romanticismo.
+                    </p>
+                </div>
+
+                <div class="variation-card">
+                    <h4>🌃 Vampiro Urbano Moderno</h4>
+                    <p>
+                        Adaptado al mundo contemporáneo. Discotecas en lugar de castillos. 
+                        "Blade", "Underworld". Mantiene elementos pero actualiza el contexto.
+                    </p>
+                </div>
+
+                <div class="variation-card">
+                    <h4>👥 Vampiro Social</h4>
+                    <p>
+                        No sangre, sino energía, atención, tiempo. El vampiro emocional que 
+                        drena a otros psicológicamente. Metáfora de relaciones tóxicas.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Claves para Crear -->
+        <div class="content-section">
+            <h2>Claves para Crear un Vampiro Memorable</h2>
+
+            <h3>1. Define tu Mitología</h3>
+            <p>
+                No todos los vampiros siguen las mismas reglas. Decide desde el principio:
+            </p>
+            <ul>
+                <li>¿La luz del sol los mata, debilita o simplemente molesta?</li>
+                <li>¿Necesitan invitación para entrar a casas?</li>
+                <li>¿Tienen reflejo? ¿Aparecen en fotografías?</li>
+                <li>¿Los símbolos religiosos los afectan? (y qué dice esto sobre tu mundo)</li>
+                <li>¿Pueden comer comida normal o solo sangre?</li>
+                <li>¿Cómo se crea un nuevo vampiro?</li>
+                <li>¿Qué los destruye definitivamente?</li>
+            </ul>
+
+            <h3>2. La Edad Importa</h3>
+            <p>
+                Un vampiro de 50 años es muy diferente a uno de 500. Considera:
+            </p>
+            <ul>
+                <li>Vampiro recién convertido: aún se aferra a su humanidad, lleno de conflicto moral</li>
+                <li>Vampiro joven (décadas): ha aceptado su naturaleza pero aún recuerda ser humano</li>
+                <li>Vampiro antiguo (siglos): perspectiva alienígena, moral completamente diferente</li>
+                <li>Vampiro ancestral (milenios): prácticamente un dios, incomprensible para humanos</li>
+            </ul>
+
+            <h3>3. El Dilema Moral</h3>
+            <p>
+                El vampiro más interesante tiene postura clara sobre su condición:
+            </p>
+            <ul>
+                <li>¿Acepta su naturaleza o la rechaza?</li>
+                <li>¿Busca alternativas a matar o le es indiferente?</li>
+                <li>¿Se considera superior a los humanos o igual?</li>
+                <li>¿Siente soledad o disfruta su aislamiento?</li>
+                <li>¿Busca compañía (crear otros vampiros) o prefiere estar solo?</li>
+            </ul>
+
+            <h3>4. Personalidad Única</h3>
+            <p>
+                Ser vampiro es una condición, no una personalidad. Dos vampiros pueden ser 
+                completamente diferentes:
+            </p>
+            <ul>
+                <li>Uno puede ser artista melancólico, otro empresario despiadado</li>
+                <li>Uno puede odiar matar, otro puede disfrutarlo</li>
+                <li>Uno puede buscar redención, otro abrazar la monstruosidad</li>
+            </ul>
+
+            <div class="highlight-box">
+                <h4>⚠️ Evita el Cliché del Vampiro Perfecto</h4>
+                <p>
+                    Dale defectos reales. Quizá es arrogante, o ingenuo sobre el mundo moderno, 
+                    o adicto a la sangre de manera problemática. El vampiro perfecto en todo 
+                    (bello, fuerte, inteligente, rico, sin debilidades) es aburrido narrativamente.
+                </p>
+            </div>
+        </div>
+
+        <!-- Exercise Section -->
+        <div class="exercise-section">
+            <h2>✍️ Ejercicio de Creación</h2>
+            <p style="text-align: center; color: #e0d0d0; margin-bottom: 2rem;">
+                Desarrolla tu propio vampiro original. Piensa más allá de los tropos obvios.
+            </p>
+
+            <div class="exercise-steps">
+                <div class="exercise-step">
+                    <h4>Paso 1: La Transformación</h4>
+                    <p>¿Cuándo y cómo se convirtió en vampiro? ¿Fue elección o maldición? ¿Cuánto tiempo lleva así?</p>
+                </div>
+                <div class="exercise-step">
+                    <h4>Paso 2: La Filosofía</h4>
+                    <p>¿Cómo ve su condición? ¿Maldición? ¿Bendición? ¿Simplemente realidad que aceptar?</p>
+                </div>
+                <div class="exercise-step">
+                    <h4>Paso 3: El Método</h4>
+                    <p>¿Cómo se alimenta? ¿Mata? ¿Busca voluntarios? ¿Tiene escrúpulos morales?</p>
+                </div>
+                <div class="exercise-step">
+                    <h4>Paso 4: La Era</h4>
+                    <p>¿De qué época viene? ¿Cómo se ha adaptado al mundo moderno (si es antiguo)?</p>
+                </div>
+            </div>
+
+            <form>
+                <div class="form-group">
+                    <label>Describe a tu vampiro (200-300 palabras)</label>
+                    <textarea placeholder="Ej: Marcus fue convertido en 1887 en Londres. Era médico en vida, lo que hace que su necesidad de sangre sea particularmente irónica..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>¿Cuál es su conflicto interno principal?</label>
+                    <textarea placeholder="El mayor conflicto de mi vampiro es..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Escribe su primer encuentro con la víctima/protagonista</label>
+                    <textarea placeholder="La noche era fría cuando [nombre] entró al bar. Sus ojos recorrieron la habitación hasta posarse en..."></textarea>
+                </div>
+            </form>
+        </div>
+
+        <!-- Navigation -->
+        <div class="nav-buttons">
+            <a href="zombie.html" class="btn btn-secondary">← Zombie</a>
+            <a href="asesino.html" class="btn btn-primary">Asesino →</a>
+        </div>
+    </div>
+
+    <footer>
+        © 2025 Prótesis del horror – OVA Educativo sobre Personajes del Terror
+    </footer>
+</body>
+</html>

@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guía para Docentes - Prótesis del horror</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #0f0c29 0%, #1a1442 50%, #24243e 100%);
+            color: #ffffff;
+            min-height: 100vh;
+        }
+
+        /* Header */
+        header {
+            padding: 1.5rem 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.3);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .logo {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #ffffff;
+            text-decoration: none;
+        }
+
+        nav {
+            display: flex;
+            gap: 2.5rem;
+        }
+
+        nav a {
+            color: #a8b3cf;
+            text-decoration: none;
+            font-size: 1rem;
+            transition: color 0.3s;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: #8b9dff;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 3rem;
+        }
+
+        /* Breadcrumb */
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 3rem;
+            font-size: 0.9rem;
+            color: #a8b3cf;
+        }
+
+        .breadcrumb a {
+            color: #a8b3cf;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .breadcrumb a:hover {
+            color: #8b9dff;
+        }
+
+        .breadcrumb span {
+            color: #6b7bf7;
+        }
+
+        /* Page Header */
+        .page-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .page-header h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #8b9dff, #6b7bf7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .page-header p {
+            font-size: 1.25rem;
+            line-height: 1.8;
+            color: #c5d0e6;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Content Section */
+        .content-section {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 1rem;
+            padding: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .content-section h2 {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            color: #8b9dff;
+        }
+
+        .content-section h3 {
+            font-size: 1.5rem;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            color: #fff;
+        }
+
+        .content-section p {
+            font-size: 1.125rem;
+            line-height: 1.8;
+            color: #c5d0e6;
+            margin-bottom: 1.5rem;
+        }
+
+        .content-section ul,
+        .content-section ol {
+            margin-left: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .content-section li {
+            font-size: 1.125rem;
+            line-height: 1.8;
+            color: #c5d0e6;
+            margin-bottom: 0.75rem;
+        }
+
+        /* Lesson Plans */
+        .lesson-plans {
+            background: linear-gradient(135deg, rgba(107, 123, 247, 0.1), rgba(74, 79, 159, 0.1));
+            border: 2px solid rgba(107, 123, 247, 0.3);
+            border-radius: 1rem;
+            padding: 3rem;
+            margin-bottom: 4rem;
+        }
+
+        .lesson-plans h2 {
+            font-size: 2rem;
+            color: #8b9dff;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .lesson-card {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 0.75rem;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .lesson-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .lesson-title {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .lesson-title h3 {
+            font-size: 1.5rem;
+            color: #fff;
+            margin-bottom: 0.5rem;
+        }
+
+        .lesson-meta {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .meta-badge {
+            background: rgba(107, 123, 247, 0.2);
+            border: 1px solid rgba(107, 123, 247, 0.3);
+            padding: 0.4rem 1rem;
+            border-radius: 0.5rem;
+            font-size: 0.85rem;
+            color: #8b9dff;
+        }
+
+        .lesson-content {
+            color: #c5d0e6;
+            line-height: 1.7;
+        }
+
+        .lesson-content h4 {
+            font-size: 1.125rem;
+            color: #8b9dff;
+            margin-top: 1.5rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .lesson-content ul {
+            margin-left: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .lesson-content li {
+            margin-bottom: 0.5rem;
+        }
+
+        .download-button {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            background: linear-gradient(135deg, #6b7bf7, #4a4f9f);
+            color: #ffffff;
+            text-decoration: none;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            transition: all 0.3s;
+            margin-top: 1rem;
+        }
+
+        .download-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(107, 123, 247, 0.3);
+        }
+
+        /* Rubric Section */
+        .rubric-section {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 1rem;
+            padding: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .rubric-section h2 {
+            font-size: 2rem;
+            color: #8b9dff;
+            margin-bottom: 2rem;
+        }
+
+        .rubric-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1.5rem;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 0.5rem;
+            overflow: hidden;
+        }
+
+        .rubric-table th {
+            background: rgba(107, 123, 247, 0.2);
+            color: #8b9dff;
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .rubric-table td {
+            padding: 1rem;
+            color: #c5d0e6;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .rubric-table tr:hover {
+            background: rgba(107, 123, 247, 0.05);
+        }
+
+        /* Tips Box */
+        .tips-box {
+            background: linear-gradient(135deg, rgba(107, 123, 247, 0.15), rgba(74, 79, 159, 0.15));
+            border: 1px solid rgba(107, 123, 247, 0.3);
+            border-radius: 0.75rem;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+
+        .tips-box h4 {
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+            color: #8b9dff;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .tips-box p,
+        .tips-box ul {
+            font-size: 1rem;
+            line-height: 1.7;
+            color: #c5d0e6;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 3rem 2rem;
+            color: #7d8ba8;
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 4rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            header {
+                padding: 1rem 1.5rem;
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            nav {
+                gap: 1.5rem;
+                font-size: 0.9rem;
+            }
+
+            .container {
+                padding: 2rem 1.5rem;
+            }
+
+            .page-header h1 {
+                font-size: 2rem;
+            }
+
+            .lesson-header {
+                flex-direction: column;
+            }
+
+            .rubric-table {
+                font-size: 0.85rem;
+            }
+
+            .rubric-table th,
+            .rubric-table td {
+                padding: 0.75rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="index.html" class="logo">Prótesis del horror</a>
+        <nav>
+            <a href="index.html">Inicio</a>
+            <a href="teoria.html">Teoría</a>
+            <a href="personajes.html">Personajes</a>
+            <a href="actividades.html">Actividades</a>
+            <a href="recursos.html">Recursos</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <!-- Breadcrumb -->
+        <div class="breadcrumb">
+            <a href="index.html">Inicio</a>
+            <span>›</span>
+            <span>Guía para Docentes</span>
+        </div>
+
+        <!-- Page Header -->
+        <div class="page-header">
+            <h1>Guía para Docentes</h1>
+            <p>
+                Material pedagógico completo para integrar este OVA en tus clases. Incluye planes de lección, 
+                estrategias de evaluación, rúbricas y recomendaciones didácticas.
+            </p>
+        </div>
+
+        <!-- Content Section: Objetivos de Aprendizaje -->
+        <div class="content-section">
+            <h2>🎯 Objetivos de Aprendizaje</h2>
+            
+            <h3>Competencias Generales</h3>
+            <p>
+                Al completar este OVA, los estudiantes serán capaces de:
+            </p>
+            <ul>
+                <li>Identificar y analizar los elementos que hacen terrorífico a un personaje</li>
+                <li>Comprender los 6 arquetipos principales del terror y sus variaciones</li>
+                <li>Crear personajes de terror originales y bien fundamentados</li>
+                <li>Aplicar técnicas narrativas específicas del género de terror</li>
+                <li>Analizar críticamente personajes de terror en obras literarias y cinematográficas</li>
+                <li>Reflexionar sobre el significado cultural y psicológico del terror</li>
+            </ul>
+
+            <h3>Habilidades Desarrolladas</h3>
+            <ul>
+                <li><strong>Escritura creativa:</strong> Desarrollo de personajes complejos y memorables</li>
+                <li><strong>Pensamiento crítico:</strong> Análisis de arquetipos y tropos narrativos</li>
+                <li><strong>Investigación:</strong> Exploración de referencias literarias y culturales</li>
+                <li><strong>Expresión artística:</strong> Creación de narrativas originales</li>
+            </ul>
+
+            <div class="tips-box">
+                <h4>💡 Adaptabilidad del Contenido</h4>
+                <p>
+                    Este OVA puede integrarse en cursos de literatura, escritura creativa, estudios culturales, 
+                    o como módulo independiente. El contenido es escalable y puede adaptarse a diferentes 
+                    niveles educativos (secundaria, preparatoria, universidad).
+                </p>
+            </div>
+        </div>
+
+        <!-- Lesson Plans -->
+        <div class="lesson-plans">
+            <h2>📝 Planes de Lección</h2>
+
+            <!-- Lesson 1 -->
+            <div class="lesson-card">
+                <div class="lesson-header">
+                    <div class="lesson-title">
+                        <h3>Lección 1: Introducción al Terror</h3>
+                    </div>
+                    <div class="lesson-meta">
+                        <span class="meta-badge">90 min</span>
+                        <span class="meta-badge">Teórico</span>
+                        <span class="meta-badge">Presencial/Virtual</span>
+                    </div>
+                </div>
+                <div class="lesson-content">
+                    <h4>Objetivos</h4>
+                    <ul>
+                        <li>Distinguir entre miedo y terror</li>
+                        <li>Identificar los tres pilares del terror</li>
+                        <li>Comprender el papel del terror en la cultura</li>
+                    </ul>
+                    <h4>Actividades</h4>
+                    <ul>
+                        <li>Discusión grupal: ¿Qué nos da miedo y por qué?</li>
+                        <li>Lectura guiada: Extracto de Lovecraft sobre el horror</li>
+                        <li>Análisis de clip cinematográfico (5 min)</li>
+                        <li>Ejercicio: Identificar elementos de terror en una escena</li>
+                    </ul>
+                    <h4>Materiales</h4>
+                    <ul>
+                        <li>Sección "Teoría" del OVA</li>
+                        <li>Citas de Lovecraft (proporcionadas)</li>
+                        <li>Clip de película de terror clásica</li>
+                    </ul>
+                    <a href="#" class="download-button">📥 Descargar Plan Completo (PDF)</a>
+                </div>
+            </div>
+
+            <!-- Lesson 2 -->
+            <div class="lesson-card">
+                <div class="lesson-header">
+                    <div class="lesson-title">
+                        <h3>Lección 2: Los Arquetipos del Terror</h3>
+                    </div>
+                    <div class="lesson-meta">
+                        <span class="meta-badge">120 min</span>
+                        <span class="meta-badge">Teórico-Práctico</span>
+                    </div>
+                </div>
+                <div class="lesson-content">
+                    <h4>Objetivos</h4>
+                    <ul>
+                        <li>Identificar los 6 arquetipos principales</li>
+                        <li>Analizar las diferencias entre arquetipos</li>
+                        <li>Reconocer arquetipos en obras conocidas</li>
+                    </ul>
+                    <h4>Actividades</h4>
+                    <ul>
+                        <li>Presentación: Los 6 arquetipos (30 min)</li>
+                        <li>Trabajo en grupos: Analizar un arquetipo asignado (40 min)</li>
+                        <li>Presentaciones grupales (30 min)</li>
+                        <li>Debate: ¿Cuál es el arquetipo más aterrador? (20 min)</li>
+                    </ul>
+                    <a href="#" class="download-button">📥 Descargar Plan Completo (PDF)</a>
+                </div>
+            </div>
+
+            <!-- Lesson 3 -->
+            <div class="lesson-card">
+                <div class="lesson-header">
+                    <div class="lesson-title">
+                        <h3>Lección 3: Anatomía del Personaje</h3>
+                    </div>
+                    <div class="lesson-meta">
+                        <span class="meta-badge">90 min</span>
+                        <span class="meta-badge">Práctico</span>
+                    </div>
+                </div>
+                <div class="lesson-content">
+                    <h4>Objetivos</h4>
+                    <ul>
+                        <li>Comprender los componentes de un personaje de terror</li>
+                        <li>Crear una ficha de personaje completa</li>
+                        <li>Aplicar técnicas de construcción de personajes</li>
+                    </ul>
+                    <h4>Actividades</h4>
+                    <ul>
+                        <li>Mini-lección: Elementos esenciales (20 min)</li>
+                        <li>Actividad individual: Crear ficha de personaje (50 min)</li>
+                        <li>Peer review: Intercambio y retroalimentación (20 min)</li>
+                    </ul>
+                    <a href="#" class="download-button">📥 Descargar Plan Completo (PDF)</a>
+                </div>
+            </div>
+
+            <!-- Lesson 4 -->
+            <div class="lesson-card">
+                <div class="lesson-header">
+                    <div class="lesson-title">
+                        <h3>Lección 4: Escritura de Escenas</h3>
+                    </div>
+                    <div class="lesson-meta">
+                        <span class="meta-badge">120 min</span>
+                        <span class="meta-badge">Taller</span>
+                    </div>
+                </div>
+                <div class="lesson-content">
+                    <h4>Objetivos</h4>
+                    <ul>
+                        <li>Escribir una escena efectiva de terror</li>
+                        <li>Aplicar técnicas de tensión y atmósfera</li>
+                        <li>Dar y recibir crítica constructiva</li>
+                    </ul>
+                    <h4>Actividades</h4>
+                    <ul>
+                        <li>Análisis de escena modelo (20 min)</li>
+                        <li>Escritura individual: Primera escena con personaje (60 min)</li>
+                        <li>Lecturas en grupo pequeño (40 min)</li>
+                    </ul>
+                    <a href="#" class="download-button">📥 Descargar Plan Completo (PDF)</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Rubric Section -->
+        <div class="rubric-section">
+            <h2>📊 Rúbrica de Evaluación</h2>
+            <p>
+                Criterios sugeridos para evaluar el trabajo de los estudiantes en la creación de personajes de terror:
+            </p>
+
+            <table class="rubric-table">
+                <thead>
+                    <tr>
+                        <th>Criterio</th>
+                        <th>Excelente (4)</th>
+                        <th>Bueno (3)</th>
+                        <th>Suficiente (2)</th>
+                        <th>Insuficiente (1)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Originalidad</strong></td>
+                        <td>Personaje altamente original con giros únicos</td>
+                        <td>Personaje con elementos creativos distintivos</td>
+                        <td>Personaje funcional con poca originalidad</td>
+                        <td>Copia evidente de personajes existentes</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Coherencia</strong></td>
+                        <td>Totalmente coherente en motivaciones y acciones</td>
+                        <td>Mayormente coherente con explicaciones lógicas</td>
+                        <td>Algunas inconsistencias menores</td>
+                        <td>Incoherencias significativas</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Profundidad</strong></td>
+                        <td>Personaje complejo y multidimensional</td>
+                        <td>Personaje bien desarrollado</td>
+                        <td>Desarrollo básico pero funcional</td>
+                        <td>Personaje superficial o unidimensional</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Efectividad</strong></td>
+                        <td>Genera terror genuino y memorable</td>
+                        <td>Logra crear tensión e incomodidad</td>
+                        <td>Causa miedo básico</td>
+                        <td>No logra impacto emocional</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Fundamentación</strong></td>
+                        <td>Excelente uso de teoría y conceptos</td>
+                        <td>Buen uso de elementos aprendidos</td>
+                        <td>Uso básico de conceptos</td>
+                        <td>No aplica conceptos del curso</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="tips-box">
+                <h4>✅ Sugerencias de Evaluación</h4>
+                <ul>
+                    <li>Considera implementar evaluación entre pares para fomentar pensamiento crítico</li>
+                    <li>Permite revisiones y mejoras iterativas del trabajo</li>
+                    <li>Valora el proceso creativo tanto como el producto final</li>
+                    <li>Ofrece retroalimentación específica y constructiva</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Content Section: Estrategias Pedagógicas -->
+        <div class="content-section">
+            <h2>🎓 Estrategias Pedagógicas</h2>
+            
+            <h3>Facilitando Discusiones</h3>
+            <p>
+                El terror puede ser un tema sensible. Considera estas estrategias:
+            </p>
+            <ul>
+                <li>Establece límites claros sobre contenido apropiado desde el inicio</li>
+                <li>Crea un espacio seguro donde los estudiantes puedan expresarse</li>
+                <li>Respeta diferentes umbrales de comodidad con contenido de terror</li>
+                <li>Enfoca las discusiones en aspectos técnicos y narrativos</li>
+                <li>Mantén perspectiva crítica sobre violencia y representación</li>
+            </ul>
+
+            <h3>Diferenciación</h3>
+            <p>
+                Adapta el contenido a diferentes niveles:
+            </p>
+            <ul>
+                <li><strong>Principiantes:</strong> Enfoca en arquetipos clásicos y plantillas estructuradas</li>
+                <li><strong>Intermedios:</strong> Anima a subvertir tropos y crear variaciones</li>
+                <li><strong>Avanzados:</strong> Desafía a fusionar arquetipos y explorar temas complejos</li>
+            </ul>
+
+            <h3>Integrando Multimedia</h3>
+            <p>
+                Enriquece la experiencia de aprendizaje:
+            </p>
+            <ul>
+                <li>Muestra clips de películas clásicas de terror</li>
+                <li>Comparte creepypastas y leyendas urbanas modernas</li>
+                <li>Analiza arte conceptual y diseño de personajes</li>
+                <li>Invita a estudiantes a crear representaciones visuales</li>
+            </ul>
+
+            <div class="tips-box">
+                <h4>⚠️ Consideraciones Importantes</h4>
+                <p>
+                    Recuerda que el terror explora temas oscuros. Mantén siempre una perspectiva educativa y crítica. 
+                    Enfatiza que el objetivo no es glorificar la violencia, sino entender cómo funciona narrativamente 
+                    y qué revela sobre la condición humana.
+                </p>
+            </div>
+        </div>
+
+        <!-- Content Section: Recursos Adicionales -->
+        <div class="content-section">
+            <h2>📚 Recursos Adicionales para Docentes</h2>
+            
+            <h3>Materiales Descargables</h3>
+            <ul>
+                <li>Presentaciones PowerPoint para cada lección</li>
+                <li>Hojas de trabajo imprimibles</li>
+                <li>Guías de lectura para textos complementarios</li>
+                <li>Bancos de preguntas para evaluaciones</li>
+            </ul>
+
+            <h3>Bibliografía Recomendada</h3>
+            <ul>
+                <li>Lovecraft, H.P. - "El horror sobrenatural en la literatura"</li>
+                <li>King, Stephen - "Danza Macabra"</li>
+                <li>Campbell, Joseph - "El héroe de las mil caras"</li>
+                <li>Vogler, Christopher - "El viaje del escritor"</li>
+            </ul>
+
+            <h3>Contacto y Soporte</h3>
+            <p>
+                Para preguntas, sugerencias o soporte técnico sobre el uso de este OVA en tu clase, 
+                contáctanos a través del formulario en la sección de Recursos.
+            </p>
+        </div>
+    </div>
+
+    <footer>
+        © 2025 Prótesis del horror – OVA Educativo sobre Personajes del Terror
+    </footer>
+</body>
+</html>

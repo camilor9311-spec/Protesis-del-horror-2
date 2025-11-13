@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zombie - La Muerte Andante | Prótesis del horror</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #0f0c29 0%, #1a1442 50%, #24243e 100%);
+            color: #ffffff;
+            min-height: 100vh;
+        }
+
+        /* Header */
+        header {
+            padding: 1.5rem 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.3);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .logo {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #ffffff;
+            text-decoration: none;
+        }
+
+        nav {
+            display: flex;
+            gap: 2.5rem;
+        }
+
+        nav a {
+            color: #a8b3cf;
+            text-decoration: none;
+            font-size: 1rem;
+            transition: color 0.3s;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: #8b9dff;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 4rem 3rem;
+        }
+
+        /* Breadcrumb */
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 3rem;
+            font-size: 0.9rem;
+            color: #a8b3cf;
+        }
+
+        .breadcrumb a {
+            color: #a8b3cf;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .breadcrumb a:hover {
+            color: #8b9dff;
+        }
+
+        .breadcrumb span {
+            color: #6b7bf7;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 4rem;
+            align-items: center;
+        }
+
+        .hero-content {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 1rem;
+            padding: 3rem;
+        }
+
+        .character-tag {
+            display: inline-block;
+            background: rgba(107, 123, 247, 0.2);
+            border: 1px solid rgba(107, 123, 247, 0.3);
+            padding: 0.5rem 1.25rem;
+            border-radius: 0.5rem;
+            font-size: 0.9rem;
+            color: #8b9dff;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: #fff;
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            color: #8b9dff;
+            font-style: italic;
+            margin-bottom: 2rem;
+        }
+
+        .hero-description {
+            font-size: 1.125rem;
+            line-height: 1.8;
+            color: #c5d0e6;
+        }
+
+        .hero-image {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 1rem;
+            padding: 2rem;
+            height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .hero-image img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            border-radius: 0.5rem;
+        }
+
+        /* Quick Facts */
+        .quick-facts {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 4rem;
+        }
+
+        .fact-card {
+            background: linear-gradient(135deg, rgba(107, 123, 247, 0.1), rgba(74, 79, 159, 0.1));
+            border: 1px solid rgba(107, 123, 247, 0.3);
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .fact-icon {
+            font-size: 2rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .fact-label {
+            font-size: 0.85rem;
+            color: #8b9dff;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .fact-value {
+            font-size: 1.125rem;
+            color: #fff;
+            font-weight: 600;
+        }
+
+        /* Content Section */
+        .content-section {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 1rem;
+            padding: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .content-section h2 {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            color: #8b9dff;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .content-section h2::before {
+            content: '';
+            width: 4px;
+            height: 35px;
+            background: linear-gradient(180deg, #6b7bf7 0%, #4a4f9f 100%);
+            border-radius: 2px;
+        }
+
+        .content-section h3 {
+            font-size: 1.5rem;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            color: #fff;
+        }
+
+        .content-section p {
+            font-size: 1.125rem;
+            line-height: 1.8;
+            color: #c5d0e6;
+            margin-bottom: 1.5rem;
+        }
+
+        .content-section ul {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 1.5rem;
+        }
+
+        .content-section li {
+            font-size: 1.125rem;
+            line-height: 1.8;
+            color: #c5d0e6;
+            margin-bottom: 0.75rem;
+            padding-left: 2rem;
+            position: relative;
+        }
+
+        .content-section li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: #6b7bf7;
+            font-size: 1.25rem;
+        }
+
+        /* Variations Grid */
+        .variations-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .variation-card {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 0.75rem;
+            padding: 2rem;
+            transition: all 0.3s;
+        }
+
+        .variation-card:hover {
+            background: rgba(107, 123, 247, 0.1);
+            border-color: rgba(107, 123, 247, 0.3);
+            transform: translateY(-5px);
+        }
+
+        .variation-card h4 {
+            font-size: 1.25rem;
+            color: #8b9dff;
+            margin-bottom: 1rem;
+        }
+
+        .variation-card p {
+            font-size: 1rem;
+            line-height: 1.7;
+            color: #c5d0e6;
+        }
+
+        /* Highlight Box */
+        .highlight-box {
+            background: linear-gradient(135deg, rgba(107, 123, 247, 0.15), rgba(74, 79, 159, 0.15));
+            border: 1px solid rgba(107, 123, 247, 0.3);
+            border-radius: 0.75rem;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+
+        .highlight-box h4 {
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+            color: #8b9dff;
+        }
+
+        .highlight-box p {
+            font-size: 1rem;
+            line-height: 1.7;
+            color: #c5d0e6;
+        }
+
+        /* Exercise Section */
+        .exercise-section {
+            background: linear-gradient(135deg, rgba(107, 123, 247, 0.1), rgba(74, 79, 159, 0.1));
+            border: 2px solid rgba(107, 123, 247, 0.3);
+            border-radius: 1rem;
+            padding: 3rem;
+            margin-bottom: 4rem;
+        }
+
+        .exercise-section h2 {
+            font-size: 2rem;
+            color: #8b9dff;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .exercise-steps {
+            display: grid;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .exercise-step {
+            background: rgba(0, 0, 0, 0.3);
+            border-left: 4px solid #6b7bf7;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+        }
+
+        .exercise-step h4 {
+            font-size: 1.125rem;
+            color: #8b9dff;
+            margin-bottom: 0.75rem;
+        }
+
+        .exercise-step p {
+            font-size: 1rem;
+            line-height: 1.7;
+            color: #c5d0e6;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 1rem;
+            color: #8b9dff;
+            margin-bottom: 0.75rem;
+            font-weight: 600;
+        }
+
+        .form-group textarea {
+            width: 100%;
+            min-height: 120px;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 0.5rem;
+            color: #fff;
+            font-family: inherit;
+            font-size: 1rem;
+            resize: vertical;
+        }
+
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #6b7bf7;
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .form-group textarea::placeholder {
+            color: #7d8ba8;
+        }
+
+        /* Navigation Buttons */
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 4rem;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border-radius: 0.5rem;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #6b7bf7, #4a4f9f);
+            color: #ffffff;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(107, 123, 247, 0.3);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #ffffff;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 3rem 2rem;
+            color: #7d8ba8;
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 4rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero-section {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-image {
+                height: 400px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 1rem 1.5rem;
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            nav {
+                gap: 1.5rem;
+                font-size: 0.9rem;
+            }
+
+            .container {
+                padding: 2rem 1.5rem;
+            }
+
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .quick-facts {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .variations-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="index.html" class="logo">Prótesis del horror</a>
+        <nav>
+            <a href="index.html">Inicio</a>
+            <a href="teoria.html">Teoría</a>
+            <a href="personajes.html" class="active">Personajes</a>
+            <a href="actividades.html">Actividades</a>
+            <a href="recursos.html">Recursos</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <!-- Breadcrumb -->
+        <div class="breadcrumb">
+            <a href="index.html">Inicio</a>
+            <span>›</span>
+            <a href="personajes.html">Personajes</a>
+            <span>›</span>
+            <span>Zombie</span>
+        </div>
+
+        <!-- Hero Section -->
+        <div class="hero-section">
+            <div class="hero-content">
+                <span class="character-tag">ARQUETIPO CLÁSICO</span>
+                <h1>Zombie</h1>
+                <p class="hero-subtitle">La Muerte Andante</p>
+                <p class="hero-description">
+                    El zombie representa nuestro miedo más primordial: la muerte inevitable y la pérdida 
+                    de identidad. Un cuerpo que ya no alberga consciencia, que camina sin propósito más allá 
+                    del hambre instintiva. Es el colapso de todo lo que nos hace humanos.
+                </p>
+            </div>
+
+            <div class="hero-image">
+                <img src="static/img/personajes/zombie.jpg" alt="Zombie">
+            </div>
+        </div>
+
+        <!-- Quick Facts -->
+        <div class="quick-facts">
+            <div class="fact-card">
+                <div class="fact-icon">🧠</div>
+                <div class="fact-label">Conciencia</div>
+                <div class="fact-value">Ausente o Mínima</div>
+            </div>
+            <div class="fact-card">
+                <div class="fact-icon">🎯</div>
+                <div class="fact-label">Motivación</div>
+                <div class="fact-value">Hambre Instintiva</div>
+            </div>
+            <div class="fact-card">
+                <div class="fact-icon">💀</div>
+                <div class="fact-label">Origen</div>
+                <div class="fact-value">Virus/Maldición</div>
+            </div>
+            <div class="fact-card">
+                <div class="fact-icon">⚡</div>
+                <div class="fact-label">Debilidad</div>
+                <div class="fact-value">Destrucción Cerebral</div>
+            </div>
+        </div>
+
+        <!-- ¿Qué Define? -->
+        <div class="content-section">
+            <h2>¿Qué Define al Zombie?</h2>
+            <p>
+                El zombie es único entre los monstruos porque representa la muerte sin dignidad. No hay 
+                romanticismo, no hay poder, no hay venganza. Solo existe el instinto más básico de consumir 
+                y la inevitable degradación del cuerpo.
+            </p>
+
+            <h3>Características Fundamentales</h3>
+            <ul>
+                <li><strong>Deshumanización completa:</strong> El zombie ha perdido todo rastro de personalidad, 
+                memoria y humanidad. Es un cascarón vacío.</li>
+                <li><strong>Amenaza colectiva:</strong> Rara vez es peligroso individualmente, pero en masa 
+                representa un apocalipsis imparable.</li>
+                <li><strong>Contagio:</strong> La mordida o contacto puede transformar a las víctimas, 
+                propagando exponencialmente la amenaza.</li>
+                <li><strong>Persistencia:</strong> No se cansa, no se rinde, no siente dolor. Continúa 
+                hasta ser destruido o hasta que no quede nada que consumir.</li>
+                <li><strong>Reflejo social:</strong> Funciona como metáfora del consumismo, conformismo, 
+                pandemias y colapso social.</li>
+            </ul>
+
+            <div class="highlight-box">
+                <h4>💡 Nota Importante</h4>
+                <p>
+                    El zombie moderno (Romero en adelante) es muy diferente del zombie vudú haitiano original. 
+                    El zombie folklórico era una persona esclavizada mediante magia, manteniendo cierto nivel de 
+                    consciencia. El zombie contemporáneo es puramente instintivo y representa ansiedades modernas.
+                </p>
+            </div>
+        </div>
+
+        <!-- Temas que Encarna -->
+        <div class="content-section">
+            <h2>Temas que Encarna</h2>
+            <p>
+                El zombie es uno de los arquetipos más ricos temáticamente, capaz de funcionar como 
+                metáfora de múltiples ansiedades contemporáneas:
+            </p>
+
+            <h3>1. Muerte y Mortalidad</h3>
+            <p>
+                El zombie nos confronta con la inevitabilidad de la muerte y la descomposición física. 
+                A diferencia del vampiro que romantiza la muerte, el zombie la muestra en toda su crudeza.
+            </p>
+
+            <h3>2. Pérdida de Identidad</h3>
+            <p>
+                Lo más aterrador del zombie no es que esté muerto, sino que su cuerpo continúa sin su esencia. 
+                Es la pesadilla existencial de seguir "existiendo" sin consciencia ni propósito.
+            </p>
+
+            <h3>3. Colapso Social</h3>
+            <p>
+                Las narrativas de zombies exploran qué pasa cuando la civilización se derrumba. 
+                ¿Mantenemos nuestra humanidad? ¿La supervivencia justifica cualquier acto?
+            </p>
+
+            <h3>4. Consumismo</h3>
+            <p>
+                George Romero usó a los zombies como crítica al consumismo: masas sin pensamiento propio 
+                que consumen sin cesar. No es coincidencia que "Dawn of the Dead" ocurra en un centro comercial.
+            </p>
+
+            <h3>5. Pandemia y Contagio</h3>
+            <p>
+                El zombie encarna nuestros miedos sobre enfermedades incontrolables que transforman 
+                a nuestros seres queridos en amenazas.
+            </p>
+        </div>
+
+        <!-- Arquetipos y Variaciones -->
+        <div class="content-section">
+            <h2>Arquetipos y Variaciones</h2>
+            <p>
+                Aunque el concepto básico es consistente, los zombies han evolucionado en múltiples direcciones:
+            </p>
+
+            <div class="variations-grid">
+                <div class="variation-card">
+                    <h4>🐌 Zombie Clásico (Lento)</h4>
+                    <p>
+                        El original de Romero. Lento pero implacable. Su poder está en los números y la 
+                        inevitabilidad. Representan el tiempo que eventualmente consume todo.
+                    </p>
+                </div>
+
+                <div class="variation-card">
+                    <h4>⚡ Zombie Corredor</h4>
+                    <p>
+                        Popularizado por "28 Days Later" y "World War Z". Rápidos, agresivos, aterradores. 
+                        Eliminan cualquier sensación de seguridad o distancia.
+                    </p>
+                </div>
+
+                <div class="variation-card">
+                    <h4>🧠 Zombie Inteligente</h4>
+                    <p>
+                        Retienen fragmentos de memoria o inteligencia. "Day of the Dead" de Romero exploró esto. 
+                        Añade complejidad moral y la posibilidad de "curar" la condición.
+                    </p>
+                </div>
+
+                <div class="variation-card">
+                    <h4>🎭 Zombie Vudú</h4>
+                    <p>
+                        El original haitiano. Persona esclavizada mediante magia negra. Consciente pero sin 
+                        voluntad propia. Temas de esclavitud y pérdida de autonomía.
+                    </p>
+                </div>
+
+                <div class="variation-card">
+                    <h4>🦠 Infectado (No-Muerto)</h4>
+                    <p>
+                        Técnicamente vivos pero afectados por virus/rabia. "28 Days Later", "The Last of Us". 
+                        Pueden morir de hambre, lo que añade límite temporal.
+                    </p>
+                </div>
+
+                <div class="variation-card">
+                    <h4>👤 Zombie Consciente</h4>
+                    <p>
+                        Retienen su consciencia pero sus cuerpos actúan independientemente. Horror existencial 
+                        de ser prisionero en tu propio cuerpo.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Claves para Crear -->
+        <div class="content-section">
+            <h2>Claves para Crear un Zombie Memorable</h2>
+            
+            <h3>1. Define las Reglas</h3>
+            <p>
+                Establece claramente desde el inicio:
+            </p>
+            <ul>
+                <li>¿Cómo se propaga la condición? (mordida, fluidos, aire, muerte natural)</li>
+                <li>¿Qué los mata definitivamente? (cerebro, fuego, decapitación)</li>
+                <li>¿Son rápidos o lentos?</li>
+                <li>¿Retienen alguna memoria o son completamente instintivos?</li>
+                <li>¿Pueden morir de hambre o son eternos?</li>
+            </ul>
+
+            <h3>2. El Verdadero Terror no son los Zombies</h3>
+            <p>
+                Las mejores historias de zombies usan a los muertos vivientes como catalizador para 
+                explorar la naturaleza humana. El verdadero horror viene de:
+            </p>
+            <ul>
+                <li>Las decisiones imposibles (¿sacrificar a uno para salvar a muchos?)</li>
+                <li>La transformación de seres queridos</li>
+                <li>El colapso de la moralidad en situaciones extremas</li>
+                <li>La pregunta: ¿qué nos hace humanos cuando ya no hay civilización?</li>
+            </ul>
+
+            <h3>3. Escala Apropiada</h3>
+            <p>
+                Considera el alcance de tu apocalipsis zombie:
+            </p>
+            <ul>
+                <li><strong>Global:</strong> Colapso total, supervivencia pura</li>
+                <li><strong>Regional:</strong> Permite explorar el contraste entre zonas afectadas y seguras</li>
+                <li><strong>Localizado:</strong> Un edificio, una ciudad. Más íntimo, más claustrofóbico</li>
+            </ul>
+
+            <h3>4. Variación Visual</h3>
+            <p>
+                No todos los zombies deben verse iguales:
+            </p>
+            <ul>
+                <li>Diferentes estados de descomposición</li>
+                <li>Ropas que cuentan historias (enfermera, militar, niño)</li>
+                <li>Heridas que revelan su muerte original</li>
+                <li>Comportamientos únicos basados en su vida anterior</li>
+            </ul>
+
+            <div class="highlight-box">
+                <h4>⚠️ Evita Estos Clichés</h4>
+                <p>
+                    - El mordido que oculta su mordida (está muy visto)<br>
+                    - Zombies que aparecen de la nada sin lógica espacial<br>
+                    - Sobrevivientes que actúan estúpidamente para crear tensión forzada<br>
+                    - Ignorar las propias reglas que estableciste
+                </p>
+            </div>
+        </div>
+
+        <!-- Exercise Section -->
+        <div class="exercise-section">
+            <h2>✍️ Ejercicio de Creación</h2>
+            <p style="text-align: center; color: #c5d0e6; margin-bottom: 2rem;">
+                Desarrolla tu propio concepto de zombie usando estas guías. No copies, crea algo original.
+            </p>
+
+            <div class="exercise-steps">
+                <div class="exercise-step">
+                    <h4>Paso 1: Define el Origen</h4>
+                    <p>¿Cómo surgieron tus zombies? (virus, magia, experimento, fenómeno sobrenatural)</p>
+                </div>
+                <div class="exercise-step">
+                    <h4>Paso 2: Establece las Reglas</h4>
+                    <p>¿Cómo funcionan? ¿Qué los hace únicos? ¿Qué los hace vulnerables?</p>
+                </div>
+                <div class="exercise-step">
+                    <h4>Paso 3: Define la Escala</h4>
+                    <p>¿Es apocalipsis global, brote regional o incidente localizado?</p>
+                </div>
+                <div class="exercise-step">
+                    <h4>Paso 4: El Tema</h4>
+                    <p>¿Qué quieres explorar con tu historia? (pérdida, supervivencia, humanidad, etc.)</p>
+                </div>
+            </div>
+
+            <form>
+                <div class="form-group">
+                    <label>Describe tu concepto de zombie (200-300 palabras)</label>
+                    <textarea placeholder="Ej: Mis zombies son el resultado de un parásito fúngico que..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>¿Qué hace único a tu zombie?</label>
+                    <textarea placeholder="Lo que distingue a mi zombie de otros es..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Escribe la primera escena de encuentro con tu zombie</label>
+                    <textarea placeholder="[Protagonista] escucha un ruido en el pasillo..."></textarea>
+                </div>
+            </form>
+        </div>
+
+        <!-- Navigation -->
+        <div class="nav-buttons">
+            <a href="personajes.html" class="btn btn-secondary">← Volver a Personajes</a>
+            <a href="vampiro.html" class="btn btn-primary">Vampiro →</a>
+        </div>
+    </div>
+
+    <footer>
+        © 2025 Prótesis del horror – OVA Educativo sobre Personajes del Terror
+    </footer>
+</body>
+</html>

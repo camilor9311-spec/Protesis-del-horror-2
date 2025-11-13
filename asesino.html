@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asesino - El Mal Humano | Prótesis del horror</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 50%, #0d0d0d 100%);
+            color: #ffffff;
+            min-height: 100vh;
+        }
+
+        /* Header */
+        header {
+            padding: 1.5rem 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.8);
+            border-bottom: 1px solid rgba(100, 100, 100, 0.3);
+        }
+
+        .logo {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #ffffff;
+            text-decoration: none;
+        }
+
+        nav {
+            display: flex;
+            gap: 2.5rem;
+        }
+
+        nav a {
+            color: #a8b3cf;
+            text-decoration: none;
+            font-size: 1rem;
+            transition: color 0.3s;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: #d0d0d0;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 4rem 3rem;
+        }
+
+        /* Breadcrumb */
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 3rem;
+            font-size: 0.9rem;
+            color: #a8b3cf;
+        }
+
+        .breadcrumb a {
+            color: #a8b3cf;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .breadcrumb a:hover {
+            color: #d0d0d0;
+        }
+
+        .breadcrumb span {
+            color: #888;
+        }
+
+        /* Warning Banner */
+        .warning-banner {
+            background: linear-gradient(135deg, rgba(200, 50, 50, 0.2), rgba(100, 0, 0, 0.3));
+            border: 2px solid rgba(200, 50, 50, 0.5);
+            border-radius: 1rem;
+            padding: 2rem;
+            margin-bottom: 3rem;
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .warning-icon {
+            font-size: 3rem;
+            flex-shrink: 0;
+        }
+
+        .warning-content h3 {
+            font-size: 1.25rem;
+            color: #ff6b6b;
+            margin-bottom: 0.75rem;
+        }
+
+        .warning-content p {
+            font-size: 1rem;
+            line-height: 1.7;
+            color: #d0d0d0;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 4rem;
+            align-items: center;
+        }
+
+        .hero-content {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(100, 100, 100, 0.3);
+            border-radius: 1rem;
+            padding: 3rem;
+        }
+
+        .character-tag {
+            display: inline-block;
+            background: rgba(100, 100, 100, 0.3);
+            border: 1px solid rgba(150, 150, 150, 0.5);
+            padding: 0.5rem 1.25rem;
+            border-radius: 0.5rem;
+            font-size: 0.9rem;
+            color: #bbb;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: #fff;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            color: #999;
+            font-style: italic;
+            margin-bottom: 2rem;
+        }
+
+        .hero-description {
+            font-size: 1.125rem;
+            line-height: 1.8;
+            color: #d0d0d0;
+        }
+
+        .hero-image {
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(100, 100, 100, 0.3);
+            border-radius: 1rem;
+            padding: 2rem;
+            height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .hero-image img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            border-radius: 0.5rem;
+            filter: grayscale(40%);
+        }
+
+        /* Quick Facts */
+        .quick-facts {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 4rem;
+        }
+
+        .fact-card {
+            background: linear-gradient(135deg, rgba(50, 50, 50, 0.3), rgba(20, 20, 20, 0.5));
+            border: 1px solid rgba(100, 100, 100, 0.4);
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .fact-card:hover {
+            border-color: rgba(150, 150, 150, 0.6);
+            transform: translateY(-3px);
+        }
+
+        .fact-icon {
+            font-size: 2rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .fact-label {
+            font-size: 0.85rem;
+            color: #999;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .fact-value {
+            font-size: 1.125rem;
+            color: #fff;
+            font-weight: 600;
+        }
+
+        /* Content Section */
+        .content-section {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(100, 100, 100, 0.3);
+            border-radius: 1rem;
+            padding: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .content-section h2 {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            color: #e0e0e0;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .content-section h2::before {
+            content: '';
+            width: 4px;
+            height: 35px;
+            background: linear-gradient(180deg, #888 0%, #444 100%);
+            border-radius: 2px;
+        }
+
+        .content-section h3 {
+            font-size: 1.5rem;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            color: #ccc;
+        }
+
+        .content-section p {
+            font-size: 1.125rem;
+            line-height: 1.8;
+            color: #b8b8b8;
+            margin-bottom: 1.5rem;
+        }
+
+        .content-section ul {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 1.5rem;
+        }
+
+        .content-section li {
+            font-size: 1.125rem;
+            line-height: 1.8;
+            color: #b8b8b8;
+            margin-bottom: 0.75rem;
+            padding-left: 2rem;
+            position: relative;
+        }
+
+        .content-section li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: #888;
+            font-size: 1.25rem;
+        }
+
+        /* Case Study Box */
+        .case-study {
+            background: rgba(0, 0, 0, 0.6);
+            border: 1px solid rgba(100, 100, 100, 0.4);
+            border-left: 4px solid #666;
+            border-radius: 0.75rem;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+
+        .case-study h4 {
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+            color: #ccc;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .case-study p {
+            font-size: 1rem;
+            line-height: 1.7;
+            color: #b0b0b0;
+            margin-bottom: 1rem;
+        }
+
+        .case-study em {
+            color: #888;
+            font-size: 0.95rem;
+        }
+
+        /* Psychology Grid */
+        .psychology-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .psychology-card {
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(100, 100, 100, 0.3);
+            border-radius: 0.75rem;
+            padding: 2rem;
+            transition: all 0.3s;
+        }
+
+        .psychology-card:hover {
+            background: rgba(50, 50, 50, 0.4);
+            border-color: rgba(120, 120, 120, 0.5);
+            transform: translateY(-5px);
+        }
+
+        .psychology-card h4 {
+            font-size: 1.25rem;
+            color: #ccc;
+            margin-bottom: 1rem;
+        }
+
+        .psychology-card p {
+            font-size: 1rem;
+            line-height: 1.7;
+            color: #b0b0b0;
+        }
+
+        /* Variations Grid */
+        .variations-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .variation-card {
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(100, 100, 100, 0.3);
+            border-radius: 0.75rem;
+            padding: 2rem;
+            transition: all 0.3s;
+        }
+
+        .variation-card:hover {
+            background: rgba(30, 30, 30, 0.6);
+            border-color: rgba(120, 120, 120, 0.5);
+            transform: translateY(-5px);
+        }
+
+        .variation-card h4 {
+            font-size: 1.25rem;
+            color: #bbb;
+            margin-bottom: 1rem;
+        }
+
+        .variation-card p {
+            font-size: 1rem;
+            line-height: 1.7;
+            color: #999;
+        }
+
+        /* Highlight Box */
+        .highlight-box {
+            background: linear-gradient(135deg, rgba(100, 100, 100, 0.2), rgba(50, 50, 50, 0.4));
+            border: 1px solid rgba(120, 120, 120, 0.4);
+            border-radius: 0.75rem;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+
+        .highlight-box h4 {
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+            color: #ccc;
+        }
+
+        .highlight-box p {
+            font-size: 1rem;
+            line-height: 1.7;
+            color: #b0b0b0;
+        }
+
+        /* Quote Section */
+        .quote-section {
+            background: rgba(0, 0, 0, 0.6);
+            border-left: 4px solid #666;
+            border-radius: 0.5rem;
+            padding: 2rem 2.5rem;
+            margin: 3rem 0;
+            font-style: italic;
+        }
+
+        .quote-section p {
+            font-size: 1.25rem;
+            line-height: 1.8;
+            color: #d0d0d0;
+            margin-bottom: 1rem;
+        }
+
+        .quote-author {
+            font-size: 1rem;
+            color: #999;
+            text-align: right;
+            font-style: normal;
+        }
+
+        /* Exercise Section */
+        .exercise-section {
+            background: linear-gradient(135deg, rgba(80, 80, 80, 0.15), rgba(40, 40, 40, 0.3));
+            border: 2px solid rgba(100, 100, 100, 0.4);
+            border-radius: 1rem;
+            padding: 3rem;
+            margin-bottom: 4rem;
+        }
+
+        .exercise-section h2 {
+            font-size: 2rem;
+            color: #d0d0d0;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .exercise-steps {
+            display: grid;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .exercise-step {
+            background: rgba(0, 0, 0, 0.5);
+            border-left: 4px solid #666;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+        }
+
+        .exercise-step h4 {
+            font-size: 1.125rem;
+            color: #bbb;
+            margin-bottom: 0.75rem;
+        }
+
+        .exercise-step p {
+            font-size: 1rem;
+            line-height: 1.7;
+            color: #999;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 1rem;
+            color: #bbb;
+            margin-bottom: 0.75rem;
+            font-weight: 600;
+        }
+
+        .form-group textarea {
+            width: 100%;
+            min-height: 120px;
+            padding: 1rem;
+            background: rgba(0, 0, 0, 0.6);
+            border: 1px solid rgba(100, 100, 100, 0.5);
+            border-radius: 0.5rem;
+            color: #fff;
+            font-family: inherit;
+            font-size: 1rem;
+            resize: vertical;
+        }
+
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #888;
+            background: rgba(40, 40, 40, 0.6);
+        }
+
+        .form-group textarea::placeholder {
+            color: #666;
+        }
+
+        /* Navigation Buttons */
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 4rem;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border-radius: 0.5rem;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #666, #333);
+            color: #ffffff;
+            border: 1px solid rgba(150, 150, 150, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
+            background: linear-gradient(135deg, #777, #444);
+        }
+
+        .btn-secondary {
+            background: rgba(50, 50, 50, 0.5);
+            border: 1px solid rgba(100, 100, 100, 0.5);
+            color: #ffffff;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(70, 70, 70, 0.6);
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 3rem 2rem;
+            color: #666;
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(100, 100, 100, 0.3);
+            margin-top: 4rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero-section {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-image {
+                height: 400px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 1rem 1.5rem;
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            nav {
+                gap: 1.5rem;
+                font-size: 0.9rem;
+            }
+
+            .container {
+                padding: 2rem 1.5rem;
+            }
+
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .quick-facts {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .psychology-grid,
+            .variations-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="index.html" class="logo">Prótesis del horror</a>
+        <nav>
+            <a href="index.html">Inicio</a>
+            <a href="teoria.html">Teoría</a>
+            <a href="personajes.html" class="active">Personajes</a>
+            <a href="actividades.html">Actividades</a>
+            <a href="recursos.html">Recursos</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <!-- Breadcrumb -->
+        <div class="breadcrumb">
+            <a href="index.html">Inicio</a>
+            <span>›</span>
+            <a href="personajes.html">Personajes</a>
+            <span>›</span>
+            <span>Asesino</span>
+        </div>
+
+        <!-- Warning Banner -->
+        <div class="warning-banner">
+            <div class="warning-icon">⚠️</div>
+            <div class="warning-content">
+                <h3>Contenido Sensible</h3>
+                <p>
+                    Este arquetipo trata sobre violencia humana real. El objetivo es comprender narrativamente 
+                    estos personajes, no glorificar ni trivializar actos violentos. Trataremos el tema con 
+                    responsabilidad y perspectiva crítica.
+                </p>
+            </div>
+        </div>
+
+        <!-- Hero Section -->
+        <div class="hero-section">
+            <div class="hero-content">
+                <span class="character-tag">TERROR REALISTA</span>
+                <h1>Asesino</h1>
+                <p class="hero-subtitle">El Mal Humano</p>
+                <p class="hero-description">
+                    El asesino es el monstruo más aterrador de todos porque es completamente humano. 
+                    No tiene poderes sobrenaturales, no rompe las leyes de la física. Camina entre nosotros 
+                    con rostro normal. Y esa normalidad es precisamente lo que lo hace tan inquietante.
+                </p>
+            </div>
+
+            <div class="hero-image">
+                <img src="static/img/personajes/asesino.jpg" alt="Asesino">
+            </div>
+        </div>
+
+        <!-- Quick Facts -->
+        <div class="quick-facts">
+            <div class="fact-card">
+                <div class="fact-icon">🧠</div>
+                <div class="fact-label">Conciencia</div>
+                <div class="fact-value">Humana/Sin Empatía</div>
+            </div>
+            <div class="fact-card">
+                <div class="fact-icon">🎯</div>
+                <div class="fact-label">Motivación</div>
+                <div class="fact-value">Variable/Compleja</div>
+            </div>
+            <div class="fact-card">
+                <div class="fact-icon">💀</div>
+                <div class="fact-label">Origen</div>
+                <div class="fact-value">Psicopatología</div>
+            </div>
+            <div class="fact-card">
+                <div class="fact-icon">⚖️</div>
+                <div class="fact-label">Debilidad</div>
+                <div class="fact-value">Mortalidad Humana</div>
+            </div>
+        </div>
+
+        <!-- Quote -->
+        <div class="quote-section">
+            <p>
+                "Los monstruos son reales, y los fantasmas también. Viven dentro de nosotros, 
+                y a veces, ellos ganan."
+            </p>
+            <div class="quote-author">— Stephen King</div>
+        </div>
+
+        <!-- ¿Qué Define? -->
+        <div class="content-section">
+            <h2>¿Qué Define al Asesino?</h2>
+            <p>
+                A diferencia de vampiros, zombies o demonios, el asesino serial no tiene excusa sobrenatural. 
+                Es una persona que elige matar repetidamente. Esta humanidad es lo que lo hace único en el 
+                panteón del terror.
+            </p>
+
+            <h3>Características Fundamentales</h3>
+            <ul>
+                <li><strong>Humanidad perturbadora:</strong> Biológicamente igual a nosotros. 
+                No hay "diferencia" externa que lo identifique.</li>
+                <li><strong>Ausencia de empatía:</strong> Incapaz de sentir por otros. Las personas son 
+                objetos, no seres con valor intrínseco.</li>
+                <li><strong>Inteligencia funcional:</strong> Debe ser lo suficientemente inteligente para 
+                planear, ejecutar y evitar captura.</li>
+                <li><strong>Patrón de comportamiento:</strong> Asesinos seriales tienen "firma" - método, 
+                tipo de víctima, ritual específico.</li>
+                <li><strong>Doble vida:</strong> Funciona en sociedad. Puede tener trabajo, familia, 
+                amigos que no sospechan nada.</li>
+                <li><strong>Escalada:</strong> La necesidad de matar aumenta. El intervalo entre víctimas 
+                se acorta con el tiempo.</li>
+            </ul>
+
+            <div class="case-study">
+                <h4>📚 Ejemplo Literario: Patrick Bateman</h4>
+                <p>
+                    En "American Psycho" de Bret Easton Ellis, Patrick Bateman es banquero exitoso de día 
+                    y asesino despiadado de noche. Su máscara de normalidad es tan perfecta que incluso 
+                    cuando confiesa, nadie le cree. La novela explora cómo la psicopatía puede esconderse 
+                    detrás del éxito capitalista.
+                </p>
+                <em>Nota: La ambigüedad sobre si los asesinatos son reales o imaginados añade otra capa de horror psicológico.</em>
+            </div>
+        </div>
+
+        <!-- Psicología -->
+        <div class="content-section">
+            <h2>Psicología del Asesino Serial</h2>
+            <p>
+                Para crear un asesino creíble, debemos entender (no justificar) la psicología detrás de estos individuos:
+            </p>
+
+            <div class="psychology-grid">
+                <div class="psychology-card">
+                    <h4>🔬 Psicopatía</h4>
+                    <p>
+                        Ausencia de empatía, remordimiento o culpa. No es "locura" en sentido clínico - 
+                        saben perfectamente que sus actos están mal, simplemente no les importa. 
+                        Son capaces de fingir emociones para manipular.
+                    </p>
+                </div>
+
+                <div class="psychology-card">
+                    <h4>🎭 Máscara de Normalidad</h4>
+                    <p>
+                        Muchos asesinos seriales son carismáticos y funcionales. Ted Bundy era atractivo 
+                        y elocuente. Dennis Rader (BTK) era líder comunitario. La normalidad superficial 
+                        es su mayor herramienta.
+                    </p>
+                </div>
+
+                <div class="psychology-card">
+                    <h4>🎯 Necesidad Compulsiva</h4>
+                    <p>
+                        Para el asesino serial, matar no es simplemente deseo - es necesidad compulsiva. 
+                        Comparable a adicción. Entre asesinatos, la tensión aumenta hasta volverse insoportable.
+                    </p>
+                </div>
+
+                <div class="psychology-card">
+                    <h4>🧩 Ritual y Control</h4>
+                    <p>
+                        El acto de matar les da sensación de control absoluto. Muchos tienen rituales 
+                        específicos que deben completar. La víctima es medio para satisfacer esta necesidad 
+                        de poder y control.
+                    </p>
+                </div>
+            </div>
+
+            <div class="highlight-box">
+                <h4>⚠️ Importante: Evitar la Glamorización</h4>
+                <p>
+                    Existe peligro real de romantizar o admirar a asesinos seriales. Como escritores, 
+                    debemos ser conscientes de no convertirlos en antiheroes admirables. Son depredadores 
+                    que causan dolor inmenso. Podemos hacerlos interesantes narrativamente sin glorificarlos.
+                </p>
+            </div>
+        </div>
+
+        <!-- Temas que Encarna -->
+        <div class="content-section">
+            <h2>Temas que Encarna</h2>
+
+            <h3>1. El Mal Banal</h3>
+            <p>
+                Como escribió Hannah Arendt sobre los nazis, el mal no siempre es monstruoso en apariencia. 
+                Puede ser una persona común que hace cosas atroces. El asesino serial encarna esta 
+                "banalidad del mal" - monstruosidad escondida detrás de rostro ordinario.
+            </p>
+
+            <h3>2. La Ilusión de Seguridad</h3>
+            <p>
+                Queremos creer que podemos identificar el peligro. El asesino que parece normal destruye 
+                esa ilusión. No puedes saber quién es seguro. Tu vecino, tu compañero de trabajo, 
+                tu cita... cualquiera podría ser un depredador.
+            </p>
+
+            <h3>3. Deshumanización</h3>
+            <p>
+                El asesino ve a sus víctimas como objetos. Esto plantea preguntas inquietantes: 
+                ¿qué nos hace humanos? ¿Es posible perder la humanidad sin perder la apariencia humana? 
+                ¿La empatía es lo que nos separa de los monstruos?
+            </p>
+
+            <h3>4. Vulnerabilidad</h3>
+            <p>
+                A diferencia de monstruos sobrenaturales, el asesino humano es completamente plausible. 
+                Podría pasar realmente. Este terror es más visceral porque no podemos descartarlo 
+                como fantasía.
+            </p>
+        </div>
+
+        <!-- Variaciones -->
+        <div class="content-section">
+            <h2>Arquetipos y Variaciones</h2>
+
+            <div class="variations-grid">
+                <div class="variation-card">
+                    <h4>🎭 El Psicópata Organizado</h4>
+                    <p>
+                        Metódico, inteligente, planificador. Hannibal Lecter es el ejemplo por excelencia. 
+                        Controla cada aspecto, no deja evidencia. A menudo tiene vida pública exitosa.
+                    </p>
+                </div>
+
+                <div class="variation-card">
+                    <h4>⚡ El Asesino Desorganizado</h4>
+                    <p>
+                        Impulsivo, caótico. Mata en arrebatos sin plan elaborado. Deja escenas del crimen 
+                        desordenadas. Más fácil de capturar pero más impredecible y peligroso en el momento.
+                    </p>
+                </div>
+
+                <div class="variation-card">
+                    <h4>📜 El Misionario</h4>
+                    <p>
+                        Cree que está eliminando "indeseables" - prostitutas, adictos, etc. Se ve como 
+                        justiciero. Dexter Morgan es ejemplo ficción. Tiene "código" moral distorsionado.
+                    </p>
+                </div>
+
+                <div class="variation-card">
+                    <h4>👤 El Voyeur/Acechador</h4>
+                    <p>
+                        Obsesionado con víctima específica. La sigue, aprende su rutina, eventualmente ataca. 
+                        Terror viene de la vigilancia invisible - víctima está siendo observada sin saberlo.
+                    </p>
+                </div>
+
+                <div class="variation-card">
+                    <h4>😶 El Asesino Invisible</h4>
+                    <p>
+                        Tan normal que es virtualmente invisible. No memorable, no sospechoso. 
+                        Pasa desapercibido precisamente por su mediocridad. El hombre gris que nadie nota.
+                    </p>
+                </div>
+
+                <div class="variation-card">
+                    <h4>🧪 El Experimental</h4>
+                    <p>
+                        Mata por curiosidad. Quiere saber cómo funciona la muerte, el dolor, el miedo. 
+                        Trata a víctimas como sujetos de experimento. Frialdad científica aplicada al asesinato.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Claves para Crear -->
+        <div class="content-section">
+            <h2>Claves para Crear un Asesino Memorable</h2>
+
+            <h3>1. Motivación Clara (Para Ti)</h3>
+            <p>
+                Aunque no la expliques completamente al lector, debes entender por qué tu asesino mata:
+            </p>
+            <ul>
+                <li>¿Es compulsión psicológica?</li>
+                <li>¿Trauma pasado que distorsionó su desarrollo?</li>
+                <li>¿Simplemente disfruta el poder y control?</li>
+                <li>¿Tiene "misión" que justifica en su mente?</li>
+            </ul>
+
+            <h3>2. Método Consistente</h3>
+            <p>
+                Los asesinos seriales tienen "firma" - patrón reconocible:
+            </p>
+            <ul>
+                <li>Tipo de víctima (edad, género, apariencia)</li>
+                <li>Método de matar (estrangulación, arma específica, etc.)</li>
+                <li>Lugar donde deja el cuerpo</li>
+                <li>Ritual o trofeo que toma</li>
+            </ul>
+
+            <h3>3. La Doble Vida</h3>
+            <p>
+                La tensión más efectiva viene de contrastar la vida "normal" con la oscura:
+            </p>
+            <ul>
+                <li>Muestra escenas de su vida cotidiana</li>
+                <li>Interacciones donde debe actuar "normal"</li>
+                <li>El estrés de mantener la máscara</li>
+                <li>Momentos donde casi es descubierto</li>
+            </ul>
+
+            <h3>4. Vulnerabilidades Humanas</h3>
+            <p>
+                Aunque sean depredadores, siguen siendo humanos con limitaciones:
+            </p>
+            <ul>
+                <li>Pueden enfermar, cansarse, cometer errores</li>
+                <li>Tienen puntos ciegos psicológicos</li>
+                <li>La arrogancia puede llevar a descuido</li>
+                <li>Pueden tener miedos o fobias irracionales</li>
+            </ul>
+
+            <div class="case-study">
+                <h4>💡 Ejemplo: Anton Chigurh ("No Country for Old Men")</h4>
+                <p>
+                    Asesino a sueldo filosófico que decide destino de víctimas lanzando moneda. 
+                    Su frialdad absoluta y lógica alien lo hacen aterrador. Pero tiene código consistente 
+                    y vulnerabilidades físicas. No es invencible, solo implacable.
+                </p>
+            </div>
+
+            <div class="highlight-box">
+                <h4>⚠️ Lo Que NO Hacer</h4>
+                <p>
+                    - No lo hagas invencible o omnisciente<br>
+                    - No romantices la violencia<br>
+                    - No uses trauma infantil como excusa barata<br>
+                    - No lo conviertas en antihéroe admirable sin consecuencias<br>
+                    - No olvides el impacto en las víctimas y sus familias
+                </p>
+            </div>
+        </div>
+
+        <!-- Exercise Section -->
+        <div class="exercise-section">
+            <h2>✍️ Ejercicio de Creación</h2>
+            <p style="text-align: center; color: #b0b0b0; margin-bottom: 2rem;">
+                Desarrolla un asesino complejo y creíble. Recuerda: interesante narrativamente ≠ admirable moralmente.
+            </p>
+
+            <div class="exercise-steps">
+                <div class="exercise-step">
+                    <h4>Paso 1: La Fachada</h4>
+                    <p>¿Quién parece ser? ¿Qué vida pública tiene? ¿Cómo lo perciben quienes lo conocen?</p>
+                </div>
+                <div class="exercise-step">
+                    <h4>Paso 2: La Verdad</h4>
+                    <p>¿Qué es realmente? ¿Cuál es su método? ¿Qué tipo de víctimas busca y por qué?</p>
+                </div>
+                <div class="exercise-step">
+                    <h4>Paso 3: La Psicología</h4>
+                    <p>¿Por qué mata? (no justificación, sino mecanismo psicológico)</p>
+                </div>
+                <div class="exercise-step">
+                    <h4>Paso 4: El Punto Débil</h4>
+                    <p>¿Qué error podría cometer? ¿Qué lo hace vulnerable?</p>
+                </div>
+            </div>
+
+            <form>
+                <div class="form-group">
+                    <label>Describe a tu asesino (200-300 palabras)</label>
+                    <textarea placeholder="Ej: Exteriormente, David es profesor universitario de literatura respetado. Nadie sospecha que..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>¿Cuál es su método y "firma"?</label>
+                    <textarea placeholder="Mi asesino selecciona víctimas que..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Escribe una escena donde mantiene su máscara de normalidad</label>
+                    <textarea placeholder="David sonreía mientras tomaba café con sus colegas, discutiendo sobre Dostoievski..."></textarea>
+                </div>
+            </form>
+        </div>
+
+        <!-- Navigation -->
+        <div class="nav-buttons">
+            <a href="vampiro.html" class="btn btn-secondary">← Vampiro</a>
+            <a href="monstruo.html" class="btn btn-primary">Monstruo →</a>
+        </div>
+    </div>
+
+    <footer>
+        © 2025 Prótesis del horror – OVA Educativo sobre Personajes del Terror
+    </footer>
+</body>
+</html>

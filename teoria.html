@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fundamentos Teóricos - Prótesis del horror</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #0f0c29 0%, #1a1442 50%, #24243e 100%);
+            color: #ffffff;
+            min-height: 100vh;
+        }
+
+        /* Header */
+        header {
+            padding: 1.5rem 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.3);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .logo {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #ffffff;
+            text-decoration: none;
+        }
+
+        nav {
+            display: flex;
+            gap: 2.5rem;
+        }
+
+        nav a {
+            color: #a8b3cf;
+            text-decoration: none;
+            font-size: 1rem;
+            transition: color 0.3s;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: #8b9dff;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 3rem;
+        }
+
+        /* Breadcrumb */
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 3rem;
+            font-size: 0.9rem;
+            color: #a8b3cf;
+        }
+
+        .breadcrumb a {
+            color: #a8b3cf;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .breadcrumb a:hover {
+            color: #8b9dff;
+        }
+
+        .breadcrumb span {
+            color: #6b7bf7;
+        }
+
+        /* Page Header */
+        .page-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .page-header h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #8b9dff, #6b7bf7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .page-header p {
+            font-size: 1.25rem;
+            line-height: 1.8;
+            color: #c5d0e6;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Quote Section */
+        .quote-section {
+            background: rgba(139, 157, 255, 0.1);
+            border-left: 4px solid #6b7bf7;
+            border-radius: 0.5rem;
+            padding: 2rem 2.5rem;
+            margin-bottom: 4rem;
+            font-style: italic;
+        }
+
+        .quote-section p {
+            font-size: 1.25rem;
+            line-height: 1.8;
+            color: #c5d0e6;
+            margin-bottom: 1rem;
+        }
+
+        .quote-author {
+            font-size: 1rem;
+            color: #8b9dff;
+            text-align: right;
+            font-style: normal;
+        }
+
+        /* Content Section */
+        .content-section {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 1rem;
+            padding: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .content-section h2 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: #8b9dff;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .content-section h2::before {
+            content: '';
+            width: 4px;
+            height: 35px;
+            background: linear-gradient(180deg, #6b7bf7 0%, #4a4f9f 100%);
+            border-radius: 2px;
+        }
+
+        .content-section h3 {
+            font-size: 1.5rem;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            color: #fff;
+        }
+
+        .content-section p {
+            font-size: 1.125rem;
+            line-height: 1.8;
+            color: #c5d0e6;
+            margin-bottom: 1.5rem;
+        }
+
+        .content-section ul,
+        .content-section ol {
+            margin-left: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .content-section li {
+            font-size: 1.125rem;
+            line-height: 1.8;
+            color: #c5d0e6;
+            margin-bottom: 0.75rem;
+        }
+
+        .content-section strong {
+            color: #8b9dff;
+        }
+
+        /* Highlight Box */
+        .highlight-box {
+            background: linear-gradient(135deg, rgba(107, 123, 247, 0.15), rgba(74, 79, 159, 0.15));
+            border: 1px solid rgba(107, 123, 247, 0.3);
+            border-radius: 0.75rem;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+
+        .highlight-box h4 {
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+            color: #8b9dff;
+        }
+
+        .highlight-box p {
+            font-size: 1rem;
+            line-height: 1.7;
+            color: #c5d0e6;
+        }
+
+        /* Grid Section */
+        .grid-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .grid-item {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 0.75rem;
+            padding: 2rem;
+            transition: all 0.3s;
+        }
+
+        .grid-item:hover {
+            background: rgba(107, 123, 247, 0.1);
+            border-color: rgba(107, 123, 247, 0.3);
+            transform: translateY(-5px);
+        }
+
+        .grid-item h4 {
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+            color: #8b9dff;
+        }
+
+        .grid-item p {
+            font-size: 1rem;
+            line-height: 1.7;
+            color: #c5d0e6;
+        }
+
+        .grid-item ul {
+            list-style: none;
+            padding: 0;
+            margin: 1rem 0 0 0;
+        }
+
+        .grid-item li {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: #c5d0e6;
+            margin-bottom: 0.5rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .grid-item li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: #6b7bf7;
+        }
+
+        /* Navigation Buttons */
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 4rem;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border-radius: 0.5rem;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #6b7bf7, #4a4f9f);
+            color: #ffffff;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(107, 123, 247, 0.3);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #ffffff;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 3rem 2rem;
+            color: #7d8ba8;
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 4rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            header {
+                padding: 1rem 1.5rem;
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            nav {
+                gap: 1.5rem;
+                font-size: 0.9rem;
+            }
+
+            .container {
+                padding: 2rem 1.5rem;
+            }
+
+            .page-header h1 {
+                font-size: 2rem;
+            }
+
+            .content-section {
+                padding: 2rem;
+            }
+
+            .grid-section {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="index.html" class="logo">Prótesis del horror</a>
+        <nav>
+            <a href="index.html">Inicio</a>
+            <a href="teoria.html" class="active">Teoría</a>
+            <a href="personajes.html">Personajes</a>
+            <a href="actividades.html">Actividades</a>
+            <a href="recursos.html">Recursos</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <!-- Breadcrumb -->
+        <div class="breadcrumb">
+            <a href="index.html">Inicio</a>
+            <span>›</span>
+            <span>Teoría</span>
+        </div>
+
+        <!-- Page Header -->
+        <div class="page-header">
+            <h1>Fundamentos Teóricos del Terror</h1>
+            <p>
+                Comprender los mecanismos del miedo es esencial para crear personajes que realmente aterroricen. 
+                Esta sección explora la teoría detrás de lo que hace a un personaje verdaderamente terrorífico.
+            </p>
+        </div>
+
+        <!-- Quote Lovecraft -->
+        <div class="quote-section">
+            <p>
+                "El terror más antiguo y más intenso de la humanidad es el miedo a lo desconocido."
+            </p>
+            <div class="quote-author">— H.P. Lovecraft</div>
+        </div>
+
+        <!-- Section 1: ¿Qué es el terror? -->
+        <div class="content-section">
+            <h2>¿Qué hace terrorífico a un personaje?</h2>
+            <p>
+                El terror no es simplemente miedo. Es una emoción más profunda, más visceral. Como señalaba Lovecraft en sus cartas, 
+                el terror verdadero surge cuando nos enfrentamos a aquello que no podemos comprender, controlar o escapar.
+            </p>
+            
+            <h3>Diferencia entre Miedo y Terror</h3>
+            <p>
+                <strong>El miedo</strong> es una reacción inmediata ante una amenaza identificable. Es adaptativo, nos prepara para luchar o huir. 
+                <strong>El terror</strong>, en cambio, es paralizante. Surge cuando la amenaza es tan grande, tan incomprensible o tan inevitable 
+                que nuestras respuestas habituales resultan inútiles.
+            </p>
+
+            <div class="highlight-box">
+                <h4>📖 Reflexión de Lovecraft</h4>
+                <p>
+                    En su ensayo "El horror sobrenatural en la literatura", Lovecraft argumenta que el verdadero terror literario 
+                    debe ir más allá del simple susto físico y tocar algo primordial en nuestra psique: el miedo cósmico a lo desconocido, 
+                    la sensación de que el universo es indiferente o incluso hostil a la existencia humana.
+                </p>
+            </div>
+
+            <h3>Los tres pilares del terror en personajes</h3>
+            <div class="grid-section">
+                <div class="grid-item">
+                    <h4>1. Lo Desconocido</h4>
+                    <p>
+                        Aquello que no podemos comprender completamente. Un monstruo cuya naturaleza escapa a la lógica, 
+                        un asesino cuyas motivaciones son incomprensibles, un espíritu que desafía las leyes de la realidad.
+                    </p>
+                </div>
+                <div class="grid-item">
+                    <h4>2. Lo Inevitable</h4>
+                    <p>
+                        La sensación de que no hay escape. Un zombi que nunca se cansa, un demonio que no puede ser destruido, 
+                        una maldición que no puede romperse. La impotencia amplifica el terror.
+                    </p>
+                </div>
+                <div class="grid-item">
+                    <h4>3. Lo Familiar Distorsionado</h4>
+                    <p>
+                        El concepto freudiano de "lo siniestro" (das Unheimliche): aquello que debería ser familiar pero se vuelve extraño. 
+                        Un vampiro que fue humano, un espíritu en una casa conocida, un asesino con rostro normal.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 2: Anatomía del personaje de terror -->
+        <div class="content-section">
+            <h2>Anatomía del Personaje de Terror</h2>
+            <p>
+                Todo personaje de terror efectivo tiene ciertos elementos fundamentales que lo hacen memorable y aterrador. 
+                No todos necesitan estar presentes, pero cuantos más elementos integres, más profundo será el impacto.
+            </p>
+
+            <h3>Componentes esenciales</h3>
+            <ol>
+                <li>
+                    <strong>Origen significativo:</strong> La historia de cómo surgió el personaje debe resonar temáticamente. 
+                    No es solo "cómo nació el monstruo", sino qué dice ese origen sobre nuestros miedos.
+                </li>
+                <li>
+                    <strong>Motivación comprensible (pero no justificable):</strong> Incluso el mal más puro necesita una lógica interna. 
+                    El lector debe entender por qué actúa así, aunque nunca lo apruebe.
+                </li>
+                <li>
+                    <strong>Presencia memorable:</strong> Aspecto, comportamiento, métodos... algo que lo haga reconocible y único. 
+                    Los grandes personajes del terror son icónicos visualmente.
+                </li>
+                <li>
+                    <strong>Debilidad específica:</strong> Paradójicamente, las limitaciones hacen más terribles a los monstruos. 
+                    Un vampiro vulnerable al sol crea tensión narrativa; un monstruo invencible solo crea aburrimiento.
+                </li>
+                <li>
+                    <strong>Significado temático:</strong> ¿Qué representa? Los mejores personajes de terror son metáforas de ansiedades reales: 
+                    muerte, pérdida de identidad, corrupción moral, colapso social.
+                </li>
+            </ol>
+
+            <div class="highlight-box">
+                <h4>💡 Ejemplo: "El Corazón Delator" de Edgar Allan Poe</h4>
+                <p>
+                    El narrador de Poe no es un monstruo sobrenatural, sino algo peor: un asesino completamente humano consumido 
+                    por la culpa. Su terror reside en la desintegración psicológica, en cómo la conciencia se convierte en su propio 
+                    torturador. El "corazón" que late bajo las tablas del suelo es su propia culpa haciéndose insoportable.
+                </p>
+            </div>
+        </div>
+
+        <!-- Section 3: Psicología del miedo -->
+        <div class="content-section">
+            <h2>Psicología del Miedo</h2>
+            <p>
+                Para crear personajes verdaderamente aterradores, debemos entender cómo funciona el miedo en la mente humana. 
+                No se trata solo de generar sustos, sino de crear una atmósfera de tensión sostenida.
+            </p>
+
+            <h3>Miedos primordiales</h3>
+            <p>
+                Los personajes de terror más efectivos conectan con temores ancestrales compartidos por toda la humanidad:
+            </p>
+
+            <div class="grid-section">
+                <div class="grid-item">
+                    <h4>Miedo a la Muerte</h4>
+                    <ul>
+                        <li>Zombies: muerte sin dignidad</li>
+                        <li>Vampiros: muerte-en-vida</li>
+                        <li>Espíritus: muerte incompleta</li>
+                    </ul>
+                </div>
+                <div class="grid-item">
+                    <h4>Miedo a la Pérdida de Control</h4>
+                    <ul>
+                        <li>Posesión demoníaca</li>
+                        <li>Transformación en monstruo</li>
+                        <li>Locura (como en Poe)</li>
+                    </ul>
+                </div>
+                <div class="grid-item">
+                    <h4>Miedo a lo Otro</h4>
+                    <ul>
+                        <li>Monstruos incomprensibles</li>
+                        <li>Entidades de otros planos</li>
+                        <li>Lo que no debería existir</li>
+                    </ul>
+                </div>
+                <div class="grid-item">
+                    <h4>Miedo a la Traición</h4>
+                    <ul>
+                        <li>El asesino de rostro normal</li>
+                        <li>El ser querido transformado</li>
+                        <li>La máscara de normalidad</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3>El poder de la sugestión</h3>
+            <p>
+                Como maestro del terror psicológico, Lovecraft entendía que lo no mostrado es a menudo más aterrador que lo explícito. 
+                La imaginación del lector llena los vacíos con sus propios terrores personales.
+            </p>
+            <p>
+                <strong>Técnicas de sugestión:</strong>
+            </p>
+            <ul>
+                <li>Describir reacciones emocionales en lugar del monstruo mismo</li>
+                <li>Usar términos vagos e imprecisos ("indescriptible", "innombrable")</li>
+                <li>Revelar consecuencias antes que causas</li>
+                <li>Crear atmósfera de incomodidad creciente</li>
+            </ul>
+        </div>
+
+        <!-- Section 4: Construcción narrativa -->
+        <div class="content-section">
+            <h2>Elementos Narrativos del Terror</h2>
+            <p>
+                Un personaje aterrador necesita el contexto narrativo adecuado para brillar. No basta con crear un monstruo; 
+                debemos saber cómo presentarlo, cuándo revelarlo, y cómo mantener la tensión.
+            </p>
+
+            <h3>La primera aparición</h3>
+            <p>
+                La presentación del personaje es crucial. Puede ser directa (confrontación inmediata) o gradual (rastros, rumores, evidencia indirecta). 
+                Cada enfoque tiene sus ventajas:
+            </p>
+            <ul>
+                <li><strong>Presentación gradual:</strong> Construye anticipación y permite que la imaginación trabaje. Lovecraft era maestro en esto.</li>
+                <li><strong>Presentación directa:</strong> Impacto inmediato, útil para establecer amenaza tangible. Común en slashers y zombies.</li>
+            </ul>
+
+            <h3>Mantener la amenaza</h3>
+            <p>
+                Un error común es mostrar demasiado o demasiado pronto. Una vez que el monstruo se vuelve familiar, deja de dar miedo. 
+                Estrategias para mantener la tensión:
+            </p>
+            <ul>
+                <li>Variar las tácticas del antagonista</li>
+                <li>Revelar gradualmente sus capacidades</li>
+                <li>Mantener cierto misterio sobre sus motivaciones o naturaleza</li>
+                <li>Alternar entre presencia directa y ausencia inquietante</li>
+            </ul>
+
+            <div class="highlight-box">
+                <h4>📚 Lección de los maestros</h4>
+                <p>
+                    Los creepypastas modernos y los yōkai japoneses demuestran que los personajes terroríficos trascienden culturas 
+                    cuando tocan miedos universales. Kuchisake-onna (la mujer de la boca cortada) funciona porque combina belleza 
+                    con deformidad, normalidad con horror, vanidad con venganza. Es una máscara que oculta algo peor.
+                </p>
+            </div>
+        </div>
+
+        <!-- Section 5: Consideraciones éticas -->
+        <div class="content-section">
+            <h2>Responsabilidad Narrativa</h2>
+            <p>
+                Crear terror es un acto de poder sobre el lector. Con ese poder viene responsabilidad. No todo lo que asusta es ético o valioso narrativamente.
+            </p>
+
+            <h3>Límites importantes</h3>
+            <ul>
+                <li><strong>No glorificar la violencia real:</strong> Hay diferencia entre explorar el horror y celebrar el daño.</li>
+                <li><strong>Contexto sobre trauma:</strong> Temas sensibles (abuso, violencia sexual, etc.) requieren madurez narrativa.</li>
+                <li><strong>Evitar estereotipos dañinos:</strong> No perpetuar estigmas sobre enfermedad mental, etnias, etc.</li>
+                <li><strong>Propósito narrativo:</strong> La violencia o el horror deben servir a la historia, no ser gratuitos.</li>
+            </ul>
+
+            <p>
+                El terror efectivo no necesita ser extremo; necesita ser inteligente, sugestivo y resonar emocionalmente.
+            </p>
+        </div>
+
+        <!-- Navigation -->
+        <div class="nav-buttons">
+            <a href="index.html" class="btn btn-secondary">← Volver al Inicio</a>
+            <a href="personajes.html" class="btn btn-primary">Explorar Personajes →</a>
+        </div>
+    </div>
+
+    <footer>
+        © 2025 Prótesis del horror – OVA Educativo sobre Personajes del Terror
+    </footer>
+</body>
+</html>

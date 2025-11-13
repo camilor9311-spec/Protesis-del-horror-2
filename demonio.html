@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demonio - El Mal Encarnado | Prótesis del horror</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #1a0000 0%, #330000 50%, #1f0a0a 100%);
+            color: #ffffff;
+            min-height: 100vh;
+        }
+
+        /* Header */
+        header {
+            padding: 1.5rem 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.7);
+            border-bottom: 1px solid rgba(200, 0, 0, 0.3);
+        }
+
+        .logo {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #ffffff;
+            text-decoration: none;
+        }
+
+        nav {
+            display: flex;
+            gap: 2.5rem;
+        }
+
+        nav a {
+            color: #a8b3cf;
+            text-decoration: none;
+            font-size: 1rem;
+            transition: color 0.3s;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: #ff6b6b;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 4rem 3rem;
+        }
+
+        /* Breadcrumb */
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 3rem;
+            font-size: 0.9rem;
+            color: #a8b3cf;
+        }
+
+        .breadcrumb a {
+            color: #a8b3cf;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .breadcrumb a:hover {
+            color: #ff6b6b;
+        }
+
+        .breadcrumb span {
+            color: #c73e3e;
+        }
+
+        /* Hero Section - Dramático y centrado */
+        .hero-section {
+            text-align: center;
+            background: linear-gradient(135deg, rgba(150, 0, 0, 0.3), rgba(0, 0, 0, 0.8));
+            border: 2px solid rgba(200, 0, 0, 0.5);
+            border-radius: 1.5rem;
+            padding: 5rem 3rem;
+            margin-bottom: 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-section::before {
+            content: '👹';
+            position: absolute;
+            font-size: 15rem;
+            opacity: 0.05;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+        }
+
+        .character-tag {
+            display: inline-block;
+            background: rgba(150, 0, 0, 0.4);
+            border: 1px solid rgba(255, 107, 107, 0.6);
+            padding: 0.5rem 1.25rem;
+            border-radius: 0.5rem;
+            font-size: 0.9rem;
+            color: #ff6b6b;
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        .hero-section h1 {
+            font-size: 4.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: #fff;
+            text-shadow: 0 0 30px rgba(255, 107, 107, 0.6);
+            position: relative;
+            letter-spacing: 4px;
+        }
+
+        .hero-subtitle {
+            font-size: 2rem;
+            color: #ff6b6b;
+            font-style: italic;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .hero-description {
+            font-size: 1.25rem;
+            line-height: 1.9;
+            color: #f0d0d0;
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        /* Featured Image */
+        .featured-image {
+            margin-bottom: 4rem;
+            background: rgba(0, 0, 0, 0.6);
+            border: 2px solid rgba(200, 0, 0, 0.4);
+            border-radius: 1rem;
+            overflow: hidden;
+            height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .featured-image::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at center, transparent 30%, rgba(150, 0, 0, 0.2) 100%);
+            pointer-events: none;
+        }
+
+        .featured-image img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            filter: saturate(1.3) brightness(0.9);
+        }
+
+        /* Quick Facts */
+        .quick-facts {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 4rem;
+        }
+
+        .fact-card {
+            background: linear-gradient(135deg, rgba(150, 0, 0, 0.3), rgba(0, 0, 0, 0.7));
+            border: 1px solid rgba(200, 0, 0, 0.5);
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .fact-card:hover {
+            border-color: rgba(255, 107, 107, 0.7);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(150, 0, 0, 0.5);
+        }
+
+        .fact-icon {
+            font-size: 2rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .fact-label {
+            font-size: 0.85rem;
+            color: #ff6b6b;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .fact-value {
+            font-size: 1.125rem;
+            color: #fff;
+            font-weight: 600;
+        }
+
+        /* Content Section */
+        .content-section {
+            background: rgba(150, 0, 0, 0.15);
+            border: 1px solid rgba(200, 0, 0, 0.4);
+            border-radius: 1rem;
+            padding: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .content-section h2 {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            color: #ff6b6b;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .content-section h2::before {
+            content: '';
+            width: 4px;
+            height: 35px;
+            background: linear-gradient(180deg, #ff6b6b 0%, #8b0000 100%);
+            border-radius: 2px;
+        }
+
+        .content-section h3 {
+            font-size: 1.5rem;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            color: #ffb3b3;
+        }
+
+        .content-section p {
+            font-size: 1.125rem;
+            line-height: 1.8;
+            color: #f0d0d0;
+            margin-bottom: 1.5rem;
+        }
+
+        .content-section ul {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 1.5rem;
+        }
+
+        .content-section li {
+            font-size: 1.125rem;
+            line-height: 1.8;
+            color: #f0d0d0;
+            margin-bottom: 0.75rem;
+            padding-left: 2rem;
+            position: relative;
+        }
+
+        .content-section li::before {
+            content: '🔥';
+            position: absolute;
+            left: 0;
+            font-size: 1rem;
+        }
+
+        /* Sin Comparison Grid */
+        .sins-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .sin-card {
+            background: rgba(0, 0, 0, 0.6);
+            border: 1px solid rgba(200, 0, 0, 0.4);
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            transition: all 0.3s;
+        }
+
+        .sin-card:hover {
+            background: rgba(150, 0, 0, 0.2);
+            border-color: rgba(255, 107, 107, 0.6);
+            transform: translateY(-3px);
+        }
+
+        .sin-card h4 {
+            font-size: 1.125rem;
+            color: #ff6b6b;
+            margin-bottom: 0.75rem;
+        }
+
+        .sin-card p {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: #f0d0d0;
+        }
+
+        /* Hierarchy Section */
+        .hierarchy-section {
+            background: linear-gradient(135deg, rgba(150, 0, 0, 0.2), rgba(0, 0, 0, 0.7));
+            border: 2px solid rgba(200, 0, 0, 0.5);
+            border-radius: 1rem;
+            padding: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .hierarchy-section h2 {
+            font-size: 2rem;
+            color: #ff6b6b;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .hierarchy-levels {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .hierarchy-level {
+            background: rgba(0, 0, 0, 0.6);
+            border-left: 4px solid #c73e3e;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+        }
+
+        .hierarchy-level h4 {
+            font-size: 1.125rem;
+            color: #ff6b6b;
+            margin-bottom: 0.75rem;
+        }
+
+        .hierarchy-level p {
+            font-size: 1rem;
+            line-height: 1.7;
+            color: #f0d0d0;
+        }
+
+        /* Types Grid */
+        .types-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .type-card {
+            background: rgba(0, 0, 0, 0.6);
+            border: 1px solid rgba(200, 0, 0, 0.4);
+            border-radius: 0.75rem;
+            padding: 2rem;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .type-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100px;
+            height: 100px;
+            background: radial-gradient(circle, rgba(255, 107, 107, 0.1), transparent);
+            pointer-events: none;
+        }
+
+        .type-card:hover {
+            background: rgba(150, 0, 0, 0.2);
+            border-color: rgba(255, 107, 107, 0.6);
+            transform: translateY(-5px);
+        }
+
+        .type-card h4 {
+            font-size: 1.25rem;
+            color: #ff6b6b;
+            margin-bottom: 1rem;
+        }
+
+        .type-card p {
+            font-size: 1rem;
+            line-height: 1.7;
+            color: #f0d0d0;
+        }
+
+        /* Highlight Box */
+        .highlight-box {
+            background: linear-gradient(135deg, rgba(150, 0, 0, 0.3), rgba(0, 0, 0, 0.7));
+            border: 1px solid rgba(255, 107, 107, 0.5);
+            border-radius: 0.75rem;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+
+        .highlight-box h4 {
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+            color: #ff6b6b;
+        }
+
+        .highlight-box p {
+            font-size: 1rem;
+            line-height: 1.7;
+            color: #f0d0d0;
+        }
+
+        /* Quote Section */
+        .quote-section {
+            background: rgba(0, 0, 0, 0.7);
+            border-left: 4px solid #c73e3e;
+            border-radius: 0.5rem;
+            padding: 2rem 2.5rem;
+            margin: 3rem 0;
+            font-style: italic;
+        }
+
+        .quote-section p {
+            font-size: 1.25rem;
+            line-height: 1.8;
+            color: #f0d0d0;
+            margin-bottom: 1rem;
+        }
+
+        .quote-author {
+            font-size: 1rem;
+            color: #ff6b6b;
+            text-align: right;
+            font-style: normal;
+        }
+
+        /* Exercise Section */
+        .exercise-section {
+            background: linear-gradient(135deg, rgba(150, 0, 0, 0.2), rgba(0, 0, 0, 0.7));
+            border: 2px solid rgba(200, 0, 0, 0.5);
+            border-radius: 1rem;
+            padding: 3rem;
+            margin-bottom: 4rem;
+        }
+
+        .exercise-section h2 {
+            font-size: 2rem;
+            color: #ff6b6b;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .exercise-steps {
+            display: grid;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .exercise-step {
+            background: rgba(0, 0, 0, 0.6);
+            border-left: 4px solid #c73e3e;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+        }
+
+        .exercise-step h4 {
+            font-size: 1.125rem;
+            color: #ff6b6b;
+            margin-bottom: 0.75rem;
+        }
+
+        .exercise-step p {
+            font-size: 1rem;
+            line-height: 1.7;
+            color: #f0d0d0;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 1rem;
+            color: #ff6b6b;
+            margin-bottom: 0.75rem;
+            font-weight: 600;
+        }
+
+        .form-group textarea {
+            width: 100%;
+            min-height: 120px;
+            padding: 1rem;
+            background: rgba(0, 0, 0, 0.7);
+            border: 1px solid rgba(200, 0, 0, 0.5);
+            border-radius: 0.5rem;
+            color: #fff;
+            font-family: inherit;
+            font-size: 1rem;
+            resize: vertical;
+        }
+
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #ff6b6b;
+            background: rgba(150, 0, 0, 0.3);
+        }
+
+        .form-group textarea::placeholder {
+            color: #9d6a6a;
+        }
+
+        /* Navigation Buttons */
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 4rem;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border-radius: 0.5rem;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #ff6b6b, #8b0000);
+            color: #ffffff;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(255, 107, 107, 0.5);
+        }
+
+        .btn-secondary {
+            background: rgba(150, 0, 0, 0.4);
+            border: 1px solid rgba(255, 107, 107, 0.5);
+            color: #ffffff;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(150, 0, 0, 0.6);
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 3rem 2rem;
+            color: #9d6a6a;
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(200, 0, 0, 0.3);
+            margin-top: 4rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            header {
+                padding: 1rem 1.5rem;
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            nav {
+                gap: 1.5rem;
+                font-size: 0.9rem;
+            }
+
+            .container {
+                padding: 2rem 1.5rem;
+            }
+
+            .hero-section {
+                padding: 3rem 2rem;
+            }
+
+            .hero-section h1 {
+                font-size: 2.5rem;
+            }
+
+            .quick-facts {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .sins-grid,
+            .types-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="index.html" class="logo">Prótesis del horror</a>
+        <nav>
+            <a href="index.html">Inicio</a>
+            <a href="teoria.html">Teoría</a>
+            <a href="personajes.html" class="active">Personajes</a>
+            <a href="actividades.html">Actividades</a>
+            <a href="recursos.html">Recursos</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <!-- Breadcrumb -->
+        <div class="breadcrumb">
+            <a href="index.html">Inicio</a>
+            <span>›</span>
+            <a href="personajes.html">Personajes</a>
+            <span>›</span>
+            <span>Demonio</span>
+        </div>
+
+        <!-- Hero Section -->
+        <div class="hero-section">
+            <span class="character-tag">MAL ABSOLUTO</span>
+            <h1>DEMONIO</h1>
+            <p class="hero-subtitle">El Mal Encarnado</p>
+            <p class="hero-description">
+                El demonio es la personificación del mal puro. No es humano ni nunca lo fue. 
+                Es entidad sobrenatural dedicada exclusivamente a corrupción, destrucción y sufrimiento. 
+                Representa nuestros miedos más profundos sobre la existencia del mal absoluto, 
+                irreductible e implacable. Es la oscuridad que acecha más allá de la razón humana.
+            </p>
+        </div>
+
+        <!-- Featured Image -->
+        <div class="featured-image">
+            <img src="static/img/personajes/demonio.jpg" alt="Demonio">
+        </div>
+
+        <!-- Quick Facts -->
+        <div class="quick-facts">
+            <div class="fact-card">
+                <div class="fact-icon">🧠</div>
+                <div class="fact-label">Conciencia</div>
+                <div class="fact-value">Inteligencia Malévola</div>
+            </div>
+            <div class="fact-card">
+                <div class="fact-icon">🎯</div>
+                <div class="fact-label">Motivación</div>
+                <div class="fact-value">Corrupción/Destrucción</div>
+            </div>
+            <div class="fact-card">
+                <div class="fact-icon">💀</div>
+                <div class="fact-label">Origen</div>
+                <div class="fact-value">Infierno/Dimensión Oscura</div>
+            </div>
+            <div class="fact-card">
+                <div class="fact-icon">✝️</div>
+                <div class="fact-label">Debilidad</div>
+                <div class="fact-value">Fe/Ritual Sagrado</div>
+            </div>
+        </div>
+
+        <!-- Quote -->
+        <div class="quote-section">
+            <p>
+                "El truco más grande que el diablo ha logrado jamás fue convencer al mundo 
+                de que no existe."
+            </p>
+            <div class="quote-author">— Charles Baudelaire</div>
+        </div>
+
+        <!-- ¿Qué Define? -->
+        <div class="content-section">
+            <h2>¿Qué Define al Demonio?</h2>
+            <p>
+                El demonio es fundamentalmente diferente a todos los otros arquetipos porque 
+                representa el mal como fuerza cósmica, no circunstancial. No es humano que se corrompió 
+                (como vampiro), ni criatura alien (como monstruo). Es entidad sobrenatural cuya 
+                esencia misma ES la maldad.
+            </p>
+
+            <h3>Características Fundamentales</h3>
+            <ul>
+                <li><strong>Origen sobrenatural:</strong> Viene de dimensión oscura, infierno, 
+                o plano de existencia dedicado al mal.</li>
+                <li><strong>Inteligencia superior:</strong> Extremadamente astuto. Manipula, 
+                engaña y tienta con precisión diabólica.</li>
+                <li><strong>Corrupción como objetivo:</strong> No solo mata - corrompe. 
+                Busca destruir el alma, no solo el cuerpo.</li>
+                <li><strong>Poder sobrenatural:</strong> Capacidades que desafían leyes naturales. 
+                Posesión, manipulación física, poderes psíquicos.</li>
+                <li><strong>Aversión a lo sagrado:</strong> Tradicionalmente vulnerable a símbolos 
+                religiosos, rituales, fe genuina.</li>
+                <li><strong>Persistencia eterna:</strong> No puede ser "matado" en sentido convencional. 
+                Solo expulsado temporalmente.</li>
+            </ul>
+
+            <div class="highlight-box">
+                <h4>👿 Demonio vs. Diablo</h4>
+                <p>
+                    "Demonio" generalmente se refiere a entidad malévola de nivel inferior. 
+                    "Diablo" o "Satanás" se reserva para la entidad suprema del mal. Los demonios 
+                    pueden ser legión, pero el Diablo es único. Para narrativas, esta distinción 
+                    permite escalar amenazas: muchos demonios menores → demonio poderoso → 
+                    el Diablo mismo.
+                </p>
+            </div>
+        </div>
+
+        <!-- Jerarquía Demoníaca -->
+        <div class="hierarchy-section">
+            <h2>🔥 Jerarquía Demoníaca</h2>
+            <p style="text-align: center; color: #f0d0d0; margin-bottom: 2rem;">
+                La demonología tradicional establece una jerarquía infernal. Útil para narrativas complejas:
+            </p>
+
+            <div class="hierarchy-levels">
+                <div class="hierarchy-level">
+                    <h4>1. El Diablo / Satanás</h4>
+                    <p>
+                        La entidad suprema del mal. Lucifer, el ángel caído. Raramente aparece directamente. 
+                        Su sola presencia implica apocalipsis. Trabaja a través de intermediarios.
+                    </p>
+                </div>
+
+                <div class="hierarchy-level">
+                    <h4>2. Príncipes del Infierno</h4>
+                    <p>
+                        Demonios de alto rango. Cada uno asociado con pecado capital específico. 
+                        Nombres como Belcebú, Asmodeo, Mammón. Extremadamente poderosos, raramente salen del infierno.
+                    </p>
+                </div>
+
+                <div class="hierarchy-level">
+                    <h4>3. Duques y Marqueses Demoníacos</h4>
+                    <p>
+                        Nobleza infernal. Controlan legiones de demonios menores. Pueden manifestarse 
+                        en tierra pero requieren invocación. Pazuzu ("El Exorcista") es ejemplo.
+                    </p>
+                </div>
+
+                <div class="hierarchy-level">
+                    <h4>4. Demonios Comunes</h4>
+                    <p>
+                        La mayoría de demonios en narrativas. Suficientemente poderosos para poseer, 
+                        atormentar, matar. Pero pueden ser expulsados con rituales apropiados.
+                    </p>
+                </div>
+
+                <div class="hierarchy-level">
+                    <h4>5. Demonios Menores / Imp</h4>
+                    <p>
+                        Los más débiles. Pueden manifestarse más fácilmente pero tienen poder limitado. 
+                        Travesuras más que destrucción. Pueden ser controlados por humanos entrenados.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Los Siete Pecados Capitales -->
+        <div class="content-section">
+            <h2>Los Siete Pecados Capitales</h2>
+            <p>
+                La tradición cristiana asocia diferentes demonios con pecados específicos. 
+                Cada pecado representa forma de corrupción:
+            </p>
+
+            <div class="sins-grid">
+                <div class="sin-card">
+                    <h4>💰 Avaricia (Mamón)</h4>
+                    <p>
+                        Deseo excesivo de riqueza. Corrupción por materialismo. El demonio ofrece 
+                        riquezas a cambio del alma.
+                    </p>
+                </div>
+
+                <div class="sin-card">
+                    <h4>😤 Ira (Satanás)</h4>
+                    <p>
+                        Odio incontrolable, violencia, venganza. El demonio incita a actos de 
+                        violencia y autodestrucción.
+                    </p>
+                </div>
+
+                <div class="sin-card">
+                    <h4>😈 Lujuria (Asmodeo)</h4>
+                    <p>
+                        Deseo sexual excesivo, obsesión carnal. Corrupción a través de pasiones 
+                        que llevan a transgresión.
+                    </p>
+                </div>
+
+                <div class="sin-card">
+                    <h4>😴 Pereza (Belfegor)</h4>
+                    <p>
+                        Apatía espiritual, negligencia. El demonio induce desesperanza y abandono 
+                        de propósito moral.
+                    </p>
+                </div>
+
+                <div class="sin-card">
+                    <h4>🍽️ Gula (Belcebú)</h4>
+                    <p>
+                        Exceso en consumo, adicción. No solo comida - cualquier indulgencia 
+                        destructiva sin control.
+                    </p>
+                </div>
+
+                <div class="sin-card">
+                    <h4>💚 Envidia (Leviatán)</h4>
+                    <p>
+                        Resentimiento por éxito ajeno. El demonio alimenta celos que destruyen 
+                        relaciones y corroen el alma.
+                    </p>
+                </div>
+
+                <div class="sin-card">
+                    <h4>👑 Soberbia (Lucifer)</h4>
+                    <p>
+                        El peor pecado. Orgullo excesivo, creerse superior incluso a Dios. 
+                        Fue el pecado que causó la caída de Lucifer.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tipos de Demonios -->
+        <div class="content-section">
+            <h2>Tipos de Demonios en Narrativas</h2>
+
+            <div class="types-grid">
+                <div class="type-card">
+                    <h4>👹 Demonio Posesivo</h4>
+                    <p>
+                        Toma control de cuerpo humano. "El Exorcista" es ejemplo definitivo. 
+                        Borra personalidad original o la aprisiona. Requiere exorcismo para expulsar.
+                    </p>
+                </div>
+
+                <div class="type-card">
+                    <h4>📜 Demonio del Pacto</h4>
+                    <p>
+                        Ofrece deseos a cambio del alma. Siempre hay trampa en el contrato. 
+                        "Fausto" es arquetipo clásico. Representa tentación y precio del poder.
+                    </p>
+                </div>
+
+                <div class="type-card">
+                    <h4>😱 Demonio Atormentador</h4>
+                    <p>
+                        No posee, pero atormenta psicológicamente. Pesadillas, visiones, paranoia. 
+                        Lentamente destruye cordura de la víctima.
+                    </p>
+                </div>
+
+                <div class="type-card">
+                    <h4>🎭 Demonio Tentador</h4>
+                    <p>
+                        Sussura tentaciones, corrompe gradualmente. No fuerza - seduce. 
+                        La víctima elige el mal, haciendo la corrupción más completa.
+                    </p>
+                </div>
+
+                <div class="type-card">
+                    <h4>🗡️ Demonio Vengativo</h4>
+                    <p>
+                        Invocado (intencional o accidentalmente) para venganza. Hace el trabajo 
+                        pero siempre cobra precio terrible al invocador.
+                    </p>
+                </div>
+
+                <div class="type-card">
+                    <h4>👶 Demonio Incubus/Succubus</h4>
+                    <p>
+                        Ataca durante sueño, especialmente con connotación sexual. 
+                        Parálisis del sueño como manifestación. Drena energía vital.
+                    </p>
+                </div>
+
+                <div class="type-card">
+                    <h4>🏚️ Demonio Territorial</h4>
+                    <p>
+                        Atado a lugar específico. Casa embrujada por presencia demoniaca. 
+                        Más fuerte en su territorio, débil fuera de él.
+                    </p>
+                </div>
+
+                <div class="type-card">
+                    <h4>📿 Demonio Religioso</h4>
+                    <p>
+                        Específicamente antagonista a fe religiosa. Profana objetos sagrados, 
+                        ataca a creyentes. Parte de narrativa sobre batalla espiritual.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Temas que Encarna -->
+        <div class="content-section">
+            <h2>Temas que Encarna</h2>
+
+            <h3>1. Mal como Fuerza Real</h3>
+            <p>
+                El demonio plantea pregunta filosófica: ¿existe el mal como fuerza independiente, 
+                o es solo ausencia de bien? En narrativas demoníacas, el mal es entidad activa, 
+                inteligente, con voluntad propia.
+            </p>
+
+            <h3>2. Corrupción y Tentación</h3>
+            <p>
+                El demonio no solo destruye - corrompe. Representa cómo el mal seduce con promesas 
+                atractivas. El poder, placer o conocimiento que ofrece siempre tiene precio terrible. 
+                Es metáfora de cómo justificamos comprometer nuestros valores.
+            </p>
+
+            <h3>3. Fe y Duda</h3>
+            <p>
+                Si existen demonios, ¿existe Dios? Las historias de demonios a menudo exploran 
+                crisis de fe. La presencia del mal absoluto puede fortalecer fe o destruirla. 
+                El exorcista debe creer para expulsar al demonio.
+            </p>
+
+            <h3>4. Control y Autonomía</h3>
+            <p>
+                La posesión demoniaca es horror de perder control total de tu cuerpo. 
+                Representación extrema de todas las formas en que podemos perder autonomía: 
+                adicción, enfermedad mental, abuso, trauma.
+            </p>
+
+            <h3>5. Precio del Poder</h3>
+            <p>
+                Los pactos demoníacos exploran qué estamos dispuestos a sacrificar por poder. 
+                ¿Tu alma a cambio de éxito? Es hipérbole de compromisos morales que hacemos 
+                regularmente en menor escala.
+            </p>
+        </div>
+
+        <!-- Claves para Crear -->
+        <div class="content-section">
+            <h2>Claves para Crear un Demonio Memorable</h2>
+
+            <h3>1. Define el Origen y Propósito</h3>
+            <p>
+                Aunque sea entidad malévola, necesita coherencia interna:
+            </p>
+            <ul>
+                <li>¿De dónde viene? (infierno específico, dimensión oscura, vacío primordial)</li>
+                <li>¿Por qué está aquí? (invocado, liberado accidentalmente, buscando almas)</li>
+                <li>¿Qué gana? (almas para colección, causar sufrimiento, preparar apocalipsis)</li>
+                <li>¿Responde a alguien? (¿hay jerarquía? ¿actúa solo?)</li>
+            </ul>
+
+            <h3>2. Inteligencia y Astucia</h3>
+            <p>
+                Los demonios más efectivos son inteligentes:
+            </p>
+            <ul>
+                <li>Estudian a sus víctimas, conocen debilidades</li>
+                <li>Manipulan psicológicamente antes de atacar físicamente</li>
+                <li>Usan tentación personalizada para cada víctima</li>
+                <li>Siempre hay trampa en sus ofertas</li>
+            </ul>
+
+            <h3>3. Manifestación y Límites</h3>
+            <p>
+                Decide cómo se manifiesta tu demonio:
+            </p>
+            <ul>
+                <li>¿Forma física o solo presencia?</li>
+                <li>¿Necesita invocación o puede aparecer libremente?</li>
+                <li>¿Tiene límites (círculos de sal, símbolos sagrados)?</li>
+                <li>¿Qué lo debilita o expulsa?</li>
+            </ul>
+
+            <h3>4. La Corrupción Progresiva</h3>
+            <p>
+                El mejor horror demoniaco es gradual:
+            </p>
+            <ul>
+                <li>Empieza con eventos menores (objetos que se mueven)</li>
+                <li>Escala a manifestaciones más directas</li>
+                <li>La víctima va perdiendo terreno progresivamente</li>
+                <li>Cada pequeña concesión lleva a mayor corrupción</li>
+            </ul>
+
+            <div class="highlight-box">
+                <h4>🎬 Ejemplo: Pazuzu en "El Exorcista"</h4>
+                <p>
+                    Pazuzu no aparece inmediatamente en forma completa. Comienza con cambios sutiles 
+                    en comportamiento de Regan. Escala gradualmente hasta posesión total. 
+                    Es inteligente, manipulador, cruel. Conoce los miedos de cada personaje. 
+                    La batalla no es solo física sino espiritual. Perfecto ejemplo de demonio bien construido.
+                </p>
+            </div>
+
+            <h3>5. ¿Puede Ser Vencido?</h3>
+            <p>
+                Decide si tu demonio es:
+            </p>
+            <ul>
+                <li><strong>Expulsable:</strong> Puede ser devuelto al infierno temporalmente</li>
+                <li><strong>Aprisionable:</strong> Puede ser contenido pero no destruido</li>
+                <li><strong>Invencible:</strong> Solo puede huir de él, no vencerlo</li>
+                <li><strong>Destructible:</strong> Tiene debilidad específica que lo mata</li>
+            </ul>
+
+            <p style="margin-top: 1.5rem;">
+                La elección afecta el tono: demonios invencibles crean desesperación existencial, 
+                mientras demonios derrotables permiten narrativas de triunfo del bien.
+            </p>
+        </div>
+
+        <!-- Exercise Section -->
+        <div class="exercise-section">
+            <h2>✍️ Ejercicio de Creación</h2>
+            <p style="text-align: center; color: #f0d0d0; margin-bottom: 2rem;">
+                Diseña tu propio demonio con origen, motivaciones y método de corrupción únicos.
+            </p>
+
+            <div class="exercise-steps">
+                <div class="exercise-step">
+                    <h4>Paso 1: Identidad Demoníaca</h4>
+                    <p>¿Quién/qué es? ¿Tiene nombre? ¿Qué rango tiene en jerarquía infernal?</p>
+                </div>
+                <div class="exercise-step">
+                    <h4>Paso 2: Especialización</h4>
+                    <p>¿Qué tipo de mal encarna? ¿Está asociado con pecado específico?</p>
+                </div>
+                <div class="exercise-step">
+                    <h4>Paso 3: Método de Operación</h4>
+                    <p>¿Cómo corrompe a sus víctimas? ¿Posesión, tentación, tormento?</p>
+                </div>
+                <div class="exercise-step">
+                    <h4>Paso 4: Manifestación</h4>
+                    <p>¿Cómo se manifiesta? ¿Forma física, presencia invisible, múltiples formas?</p>
+                </div>
+                <div class="exercise-step">
+                    <h4>Paso 5: Vulnerabilidad</h4>
+                    <p>¿Qué lo debilita o expulsa? ¿Ritual específico, fe genuina, objeto sagrado?</p>
+                </div>
+            </div>
+
+            <form>
+                <div class="form-group">
+                    <label>Describe a tu demonio (200-300 palabras)</label>
+                    <textarea placeholder="Ej: Malphas es un demonio menor asociado con la envidia. Toma forma de cuervo negro cuando se manifiesta físicamente..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>¿Cómo corrompe a su víctima principal?</label>
+                    <textarea placeholder="Malphas se acerca inicialmente ofreciendo información sobre rivales, alimentando lentamente los celos hasta que..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Escribe la escena de primer contacto demoniaco</label>
+                    <textarea placeholder="Sarah despertó a las 3:33 AM. El aire de la habitación se había tornado espeso, casi sólido. En la esquina más oscura, algo se movía..."></textarea>
+                </div>
+            </form>
+        </div>
+
+        <!-- Navigation -->
+        <div class="nav-buttons">
+            <a href="espiritu.html" class="btn btn-secondary">← Espíritu</a>
+            <a href="personajes.html" class="btn btn-primary">Ver Todos los Personajes →</a>
+        </div>
+    </div>
+
+    <footer>
+        © 2025 Prótesis del horror – OVA Educativo sobre Personajes del Terror
+    </footer>
+</body>
+</html>

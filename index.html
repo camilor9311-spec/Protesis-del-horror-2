@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prótesis del horror - Personajes del Terror</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #0f0c29 0%, #1a1442 50%, #24243e 100%);
+            color: #ffffff;
+            min-height: 100vh;
+        }
+
+        /* Header/Navegación */
+        header {
+            padding: 1.5rem 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.3);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .logo {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #ffffff;
+        }
+
+        nav {
+            display: flex;
+            gap: 2.5rem;
+        }
+
+        nav a {
+            color: #a8b3cf;
+            text-decoration: none;
+            font-size: 1rem;
+            transition: color 0.3s;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: #8b9dff;
+        }
+
+        /* Contenedor principal */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 4rem 3rem;
+        }
+
+        /* Sección Hero */
+        .hero-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 5rem;
+            align-items: center;
+        }
+
+        .hero-content {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 1rem;
+            padding: 3rem;
+        }
+
+        .etiqueta {
+            text-transform: uppercase;
+            font-size: 0.875rem;
+            letter-spacing: 2px;
+            color: #8b9dff;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            color: #ffffff;
+        }
+
+        .descripcion {
+            font-size: 1.125rem;
+            line-height: 1.8;
+            color: #c5d0e6;
+            margin-bottom: 2rem;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border-radius: 0.5rem;
+            font-size: 1rem;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #6b7bf7, #4a4f9f);
+            color: #ffffff;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(107, 123, 247, 0.3);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #ffffff;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-2px);
+        }
+
+        .hero-image {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 1rem;
+            padding: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .hero-image img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 0.5rem;
+            object-fit: cover;
+        }
+
+        /* Sección de introducción */
+        .intro-section {
+            text-align: center;
+            margin-bottom: 4rem;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .intro-section h2 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: #8b9dff;
+        }
+
+        .intro-section p {
+            font-size: 1.125rem;
+            line-height: 1.8;
+            color: #c5d0e6;
+        }
+
+        /* Galería de personajes */
+        .personajes-preview {
+            margin-bottom: 5rem;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            color: #8b9dff;
+        }
+
+        .personajes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .personaje-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 1rem;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .personaje-card:hover {
+            background: rgba(107, 123, 247, 0.15);
+            border-color: rgba(107, 123, 247, 0.3);
+            transform: translateY(-5px);
+        }
+
+        .personaje-icon {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 1rem;
+            border-radius: 0.5rem;
+            overflow: hidden;
+            background: rgba(0, 0, 0, 0.3);
+        }
+
+        .personaje-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+
+        .personaje-card:hover .personaje-icon img {
+            transform: scale(1.1);
+        }
+
+        .personaje-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+            color: #fff;
+        }
+
+        .personaje-card p {
+            font-size: 0.9rem;
+            color: #a8b3cf;
+        }
+
+        /* Sección de tarjetas principales */
+        .main-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 1rem;
+            padding: 2.5rem;
+            transition: all 0.3s;
+        }
+
+        .card:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(107, 123, 247, 0.3);
+            transform: translateY(-5px);
+        }
+
+        .card-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .card h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: #ffffff;
+        }
+
+        .card p {
+            font-size: 1rem;
+            line-height: 1.6;
+            color: #c5d0e6;
+            margin-bottom: 1.5rem;
+        }
+
+        .card-link {
+            color: #6b7bf7;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: color 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .card-link:hover {
+            color: #8b9dff;
+        }
+
+        .card-link::after {
+            content: '→';
+            transition: transform 0.3s;
+        }
+
+        .card-link:hover::after {
+            transform: translateX(5px);
+        }
+
+        /* Cita inspiracional */
+        .quote-section {
+            background: rgba(139, 157, 255, 0.1);
+            border-left: 4px solid #6b7bf7;
+            border-radius: 0.5rem;
+            padding: 2rem 2.5rem;
+            margin-bottom: 4rem;
+            font-style: italic;
+        }
+
+        .quote-section p {
+            font-size: 1.25rem;
+            line-height: 1.8;
+            color: #c5d0e6;
+            margin-bottom: 1rem;
+        }
+
+        .quote-author {
+            font-size: 1rem;
+            color: #8b9dff;
+            text-align: right;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 3rem 2rem;
+            color: #7d8ba8;
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 4rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero-section {
+                grid-template-columns: 1fr;
+            }
+
+            .personajes-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            h1 {
+                font-size: 2.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 1rem 1.5rem;
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            nav {
+                gap: 1.5rem;
+                font-size: 0.9rem;
+            }
+
+            .container {
+                padding: 2rem 1.5rem;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            .personajes-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">Prótesis del horror</div>
+        <nav>
+            <a href="index.html" class="active">Inicio</a>
+            <a href="teoria.html">Teoría</a>
+            <a href="personajes.html">Personajes</a>
+            <a href="actividades.html">Actividades</a>
+            <a href="recursos.html">Recursos</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <!-- Sección Hero -->
+        <div class="hero-section">
+            <div class="hero-content">
+                <div class="etiqueta">BIENVENIDO AL OVA</div>
+                <h1>Personajes del Terror</h1>
+                <p class="descripcion">
+                    Un recorrido educativo profundo sobre la construcción de personajes en el género del terror. 
+                    Explora arquetipos, aprende técnicas narrativas y crea tus propios monstruos inolvidables.
+                </p>
+                <div class="buttons">
+                    <a href="personajes.html" class="btn btn-primary">Explorar Personajes</a>
+                    <a href="teoria.html" class="btn btn-secondary">Fundamentos Teóricos</a>
+                </div>
+            </div>
+
+            <div class="hero-image">
+                <img src="static/img/Universo.jpg" alt="Universo del terror">
+            </div>
+        </div>
+
+        <!-- Sección de introducción -->
+        <div class="intro-section">
+            <h2>¿Qué hace terrorífico a un personaje?</h2>
+            <p>
+                Desde los zombies sin mente hasta los asesinos completamente conscientes de sus actos, 
+                los personajes del terror encarnan nuestros miedos más profundos. En este OVA aprenderás... esta parte
+                pendiente de completar, de todas formas Daniel es Gay
+            </p>
+        </div>
+
+        <!-- Galería de personajes preview -->
+        <div class="personajes-preview">
+            <h2 class="section-title">Los 6 Arquetipos del Terror</h2>
+            <div class="personajes-grid">
+                <div class="personaje-card" onclick="window.location.href='zombie.html'">
+                    <div class="personaje-icon">
+                        <img src="static/img/zombie.jpg" alt="Universo del terror">
+                    </div>
+                    <h3>Zombie</h3>
+                    <p>La muerte andante</p>
+                </div>
+                <div class="personaje-card" onclick="window.location.href='vampiro.html'">
+                    <div class="personaje-icon">
+                        <img src="static/img/vampiro.jpg" alt="Universo del terror">
+                    </div>
+                    <h3>Vampiro</h3>
+                    <p>El depredador inmortal</p>
+                </div>
+                <div class="personaje-card" onclick="window.location.href='asesino.html'">
+                    <div class="personaje-icon">
+                        <img src="static/img/asesino.png" alt="Asesino">
+                    </div>
+                    <h3>Asesino</h3>
+                    <p>El mal humano</p>
+                </div>
+                <div class="personaje-card" onclick="window.location.href='monstruo.html'">
+                    <div class="personaje-icon">
+                        <img src="static/img/monstruo.jpg" alt="Monstruo">
+                    </div>
+                    <h3>Monstruo</h3>
+                    <p>Lo innombrable</p>
+                </div>
+                <div class="personaje-card" onclick="window.location.href='espiritu.html'">
+                    <div class="personaje-icon">
+                        <img src="static/img/espiritu.jpg" alt="Espíritu">
+                    </div>
+                    <h3>Espíritu</h3>
+                    <p>Más allá de la muerte</p>
+                </div>
+                <div class="personaje-card" onclick="window.location.href='demonio.html'">
+                    <div class="personaje-icon">
+                        <img src="static/img/demonio.jpg" alt="Demonio">
+                    </div>
+                    <h3>Demonio</h3>
+                    <p>El mal sobrenatural</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Cita inspiracional -->
+        <div class="quote-section">
+            <p>
+                "El terror más antiguo y más intenso de la humanidad es el miedo a lo desconocido."
+            </p>
+            <div class="quote-author">— H.P. Lovecraft</div>
+        </div>
+
+        <!-- Sección de Tarjetas Principales -->
+        <div class="main-cards">
+            <div class="card">
+                <div class="card-icon">📚</div>
+                <h2>PARA ESTUDIANTES</h2>
+                <p>
+                    Aprende a construir personajes de terror desde sus fundamentos. Teoría, arquetipos, 
+                    ejercicios prácticos y análisis de obras maestras del género.
+                </p>
+                <a href="estudiante.html" class="card-link">Comenzar el viaje</a>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">🎓</div>
+                <h2>PARA DOCENTES</h2>
+                <p>
+                    Material pedagógico completo: guías de clase, actividades evaluables, rúbricas 
+                    y estrategias para enseñar creación de personajes del terror.
+                </p>
+                <a href="docente.html" class="card-link">Recursos didácticos</a>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">✍️</div>
+                <h2>ACTIVIDADES</h2>
+                <p>
+                    Ejercicios interactivos, generadores de personajes, fichas de creación y desafíos 
+                    de escritura para poner en práctica todo lo aprendido.
+                </p>
+                <a href="actividades.html" class="card-link">Crear personajes</a>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        © 2025 Prótesis del horror – OVA Educativo sobre Personajes del Terror
+    </footer>
+</body>
+</html>
